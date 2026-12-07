@@ -1,0 +1,319 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "provone": "http://purl.dataone.org/provone/2015/01/15/ontology#",
+    "clew": "https://w3id.org/clew#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "label": "rdfs:label",
+    "comment": "rdfs:comment",
+    "used": {
+      "@id": "prov:used",
+      "@type": "@id"
+    },
+    "wasGeneratedBy": {
+      "@id": "prov:wasGeneratedBy",
+      "@type": "@id"
+    },
+    "wasDerivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
+    "wasQuotedFrom": {
+      "@id": "prov:wasQuotedFrom",
+      "@type": "@id"
+    },
+    "wasRevisionOf": {
+      "@id": "prov:wasRevisionOf",
+      "@type": "@id"
+    },
+    "wasAttributedTo": {
+      "@id": "prov:wasAttributedTo",
+      "@type": "@id"
+    },
+    "wasAssociatedWith": {
+      "@id": "prov:wasAssociatedWith",
+      "@type": "@id"
+    },
+    "wasInformedBy": {
+      "@id": "prov:wasInformedBy",
+      "@type": "@id"
+    },
+    "hadPlan": {
+      "@id": "prov:hadPlan",
+      "@type": "@id"
+    },
+    "specializationOf": {
+      "@id": "prov:specializationOf",
+      "@type": "@id"
+    },
+    "wasInfluencedBy": {
+      "@id": "prov:wasInfluencedBy",
+      "@type": "@id"
+    },
+    "startedAt": {
+      "@id": "prov:startedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "endedAt": {
+      "@id": "prov:endedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "invalidatedAtTime": {
+      "@id": "prov:invalidatedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "generatedAt": {
+      "@id": "prov:generatedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "supportedBy": {
+      "@id": "clew:supportedBy",
+      "@type": "@id"
+    },
+    "partOf": {
+      "@id": "clew:partOf",
+      "@type": "@id"
+    },
+    "calledTool": {
+      "@id": "clew:calledTool",
+      "@type": "@id"
+    },
+    "executedAs": {
+      "@id": "clew:executedAs",
+      "@type": "@id"
+    },
+    "proposedIn": {
+      "@id": "clew:proposedIn",
+      "@type": "@id"
+    },
+    "quantityNameDeviationNote": "clew:quantityNameDeviationNote",
+    "toolName": "clew:toolName",
+    "callName": "clew:callName",
+    "draftCell": "clew:draftCell",
+    "draftOutcome": "clew:draftOutcome",
+    "draftStopped": "clew:draftStopped",
+    "executionCheck": "clew:executionCheck",
+    "executionSubmission": "clew:executionSubmission",
+    "checkPolicy": "clew:checkPolicy",
+    "impasseNeeds": "clew:impasseNeeds",
+    "appraisalBasis": "clew:appraisalBasis",
+    "appraisalWeight": "clew:appraisalWeight",
+    "valueSummary": "clew:valueSummary",
+    "agentAnswer": "clew:agentAnswer",
+    "utteranceText": "clew:utteranceText",
+    "globalId": "clew:globalId",
+    "checkFindings": {
+      "@id": "clew:checkFindings",
+      "@type": "@json"
+    },
+    "agentMessages": {
+      "@id": "clew:agentMessages",
+      "@type": "@json"
+    },
+    "agentReview": {
+      "@id": "clew:agentReview",
+      "@type": "@json"
+    },
+    "sessionWorkflowSource": "clew:sessionWorkflowSource",
+    "turnMode": "clew:turnMode",
+    "turnQuestion": "clew:turnQuestion",
+    "turnResponse": "clew:turnResponse",
+    "turnRejectedProposals": {
+      "@id": "clew:turnRejectedProposals",
+      "@type": "@json"
+    },
+    "turnCells": {
+      "@id": "clew:turnCells",
+      "@type": "@json"
+    },
+    "utteranceTurnId": "clew:utteranceTurnId",
+    "stepStatus": "clew:stepStatus",
+    "stepStatusDetail": "clew:stepStatusDetail",
+    "stepSourceText": "clew:stepSourceText",
+    "stepActivity": "clew:stepActivity",
+    "stepIsProduct": "clew:stepIsProduct",
+    "stepArguments": {
+      "@id": "clew:stepArguments",
+      "@type": "@json"
+    },
+    "stepOutputs": {
+      "@id": "clew:stepOutputs",
+      "@type": "@json"
+    },
+    "planInputs": {
+      "@id": "clew:planInputs",
+      "@type": "@json"
+    },
+    "planVersion": "clew:planVersion",
+    "stepSideEffects": "clew:stepSideEffects",
+    "planDescription": "clew:planDescription",
+    "stepRevisionId": "clew:stepRevisionId",
+    "stepPreviousRevision": "clew:stepPreviousRevision",
+    "stepDependsOn": {
+      "@id": "clew:stepDependsOn",
+      "@type": "@id"
+    },
+    "stepFeeds": {
+      "@id": "clew:stepFeeds",
+      "@type": "@id"
+    },
+    "taskMayUse": {
+      "@id": "clew:taskMayUse",
+      "@type": "@id"
+    },
+    "taskInput": "clew:taskInput",
+    "taskOutputAdopts": "clew:taskOutputAdopts",
+    "stepApprovedBy": {
+      "@id": "clew:stepApprovedBy",
+      "@type": "@id"
+    },
+    "stepRefusedBy": {
+      "@id": "clew:stepRefusedBy",
+      "@type": "@id"
+    },
+    "executionOutcome": "clew:executionOutcome",
+    "executionError": "clew:executionError",
+    "executionId": "clew:executionId",
+    "executionStepRevision": "clew:executionStepRevision",
+    "executionRequestDigest": "clew:executionRequestDigest",
+    "executionResponseDigest": "clew:executionResponseDigest",
+    "executionGenerations": {
+      "@id": "clew:executionGenerations",
+      "@type": "@json"
+    },
+    "runContinues": {
+      "@id": "clew:runContinues",
+      "@type": "@id"
+    },
+    "executionReusedIn": {
+      "@id": "clew:executionReusedIn",
+      "@type": "@id"
+    },
+    "agentThinking": {
+      "@id": "clew:agentThinking",
+      "@type": "@json"
+    },
+    "agentSelfCertification": {
+      "@id": "clew:agentSelfCertification",
+      "@type": "@json"
+    },
+    "agentContextPolicy": {
+      "@id": "clew:agentContextPolicy",
+      "@type": "@json"
+    },
+    "checkCertified": "clew:checkCertified",
+    "checkCandor": "clew:checkCandor",
+    "checkCaveats": {
+      "@id": "clew:checkCaveats",
+      "@type": "@json"
+    },
+    "impasseRecognizedBy": "clew:impasseRecognizedBy",
+    "valueOutputOf": "clew:valueOutputOf",
+    "valueLineageKind": "clew:valueLineageKind",
+    "valueCheckVerdict": "clew:valueCheckVerdict",
+    "valueComputedBy": "clew:valueComputedBy",
+    "citesUnverified": {
+      "@id": "clew:citesUnverified",
+      "@type": "@id"
+    },
+    "resourceFields": {
+      "@id": "clew:resourceFields",
+      "@type": "@json"
+    },
+    "statementFormalizes": {
+      "@id": "clew:statementFormalizes",
+      "@type": "@id"
+    },
+    "statementEndorsedBy": {
+      "@id": "clew:statementEndorsedBy",
+      "@type": "@id"
+    },
+    "statementGiven": {
+      "@id": "clew:statementGiven",
+      "@type": "@id"
+    },
+    "stepEndorsedBy": {
+      "@id": "clew:stepEndorsedBy",
+      "@type": "@id"
+    },
+    "assessmentEvaluates": {
+      "@id": "clew:assessmentEvaluates",
+      "@type": "@id"
+    },
+    "assessmentBearing": "clew:assessmentBearing",
+    "assessmentCondition": "clew:assessmentCondition",
+    "assessmentMethod": "clew:assessmentMethod",
+    "assessmentMargin": "clew:assessmentMargin",
+    "assessmentEvidenceLinks": {
+      "@id": "clew:assessmentEvidenceLinks",
+      "@type": "@json"
+    },
+    "appraisalOf": {
+      "@id": "clew:appraisalOf",
+      "@type": "@id"
+    },
+    "appraisalConfidence": "clew:appraisalConfidence",
+    "appraisalSourceReliability": "clew:appraisalSourceReliability",
+    "appraisalInformationCredibility": "clew:appraisalInformationCredibility",
+    "appraisalCurrent": "clew:appraisalCurrent",
+    "appraisalReviewBy": "clew:appraisalReviewBy",
+    "uploadFileName": "clew:uploadFileName",
+    "sessionArchitectTurn": "clew:sessionArchitectTurn",
+    "proposedToolKind": "clew:proposedToolKind",
+    "proposedToolFormula": "clew:proposedToolFormula",
+    "proposedToolCode": "clew:proposedToolCode",
+    "proposedToolPurpose": "clew:proposedToolPurpose",
+    "proposedToolOutputUnit": "clew:proposedToolOutputUnit",
+    "proposedToolExamples": {
+      "@id": "clew:proposedToolExamples",
+      "@type": "@json"
+    },
+    "proposedToolSupport": {
+      "@id": "clew:proposedToolSupport",
+      "@type": "@json"
+    },
+    "proposedToolInputs": {
+      "@id": "clew:proposedToolInputs",
+      "@type": "@json"
+    },
+    "proposedToolLineageKind": "clew:proposedToolLineageKind",
+    "proposedToolCheckVerdict": "clew:proposedToolCheckVerdict",
+    "planOutputs": {
+      "@id": "clew:planOutputs",
+      "@type": "@json"
+    },
+    "planActivity": "clew:planActivity",
+    "planSideEffects": "clew:planSideEffects",
+    "runOutcome": "clew:runOutcome",
+    "turnContextPolicy": {
+      "@id": "clew:turnContextPolicy",
+      "@type": "@json"
+    },
+    "turnThinking": {
+      "@id": "clew:turnThinking",
+      "@type": "@json"
+    },
+    "deviationStandard": {
+      "@id": "clew:deviationStandard",
+      "@type": "@id"
+    },
+    "deviationConcerns": {
+      "@id": "clew:deviationConcerns",
+      "@type": "@id"
+    },
+    "deviationStatus": "clew:deviationStatus",
+    "deviationDetails": {
+      "@id": "clew:deviationDetails",
+      "@type": "@json"
+    },
+    "resolutionOf": {
+      "@id": "clew:resolutionOf",
+      "@type": "@id"
+    },
+    "resolutionOutcome": "clew:resolutionOutcome",
+    "valuePreview": "clew:valuePreview",
+    "quantityPlausibilityNote": "clew:quantityPlausibilityNote",
+    "valueRationale": "clew:valueRationale"
+  }
+}

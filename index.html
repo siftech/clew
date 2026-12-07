@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>clew: provenance for agentic workflows</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem}dt{margin-top:.8rem}code{font-size:.95em}dd{margin-left:1.5rem}.kind{color:#868e96;font-size:.85em}h2{margin-top:2rem;border-bottom:1px solid #dee2e6}</style>
+</head><body>
+<h1>clew: provenance for agentic workflows</h1>
+<p>The vocabulary of arakni&#x27;s records: what a workflow is, how each step ran, where each value came from and how it was checked, and how people judged what departed from the standards. It extends W3C PROV-O and ProvONE; every term says its family first, then its role.</p>
+<p>Namespace: <code>https://w3id.org/clew#</code>. Version 0.9.0. Also as <a href="clew.ttl">Turtle</a> and <a href="clew.jsonld">JSON-LD</a>; records use <a href="context.jsonld">this context</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<h2>Classes</h2><dl>
+<dt id="Session"><a href="#Session"><code>clew:Session</code></a> <span class="kind">class, a kind of prov:Bundle</span></dt><dd>A conversation with arakni, as one record: its workflow, every run of it, what was said, and what was decided.</dd>
+<dt id="Step"><a href="#Step"><code>clew:Step</code></a> <span class="kind">class, a kind of provone:Program</span></dt><dd>One step of a workflow, by its name in the plan: a call of an activity, a Task, a hypothesis, or an assessment.</dd>
+<dt id="Task"><a href="#Task"><code>clew:Task</code></a> <span class="kind">class, a kind of clew:Step</span></dt><dd>A step an agent carries out: a purpose, criteria for being done, the inputs and tools it may use, and the outputs it must give, each checked by arakni.</dd>
+<dt id="Assessment"><a href="#Assessment"><code>clew:Assessment</code></a> <span class="kind">class, a kind of clew:Step</span></dt><dd>A condition over step outputs that bears on a hypothesis: supporting it, refuting it, or leaving it undetermined.</dd>
+<dt id="TaskActivity"><a href="#TaskActivity"><code>clew:TaskActivity</code></a> <span class="kind">class, a kind of prov:Plan</span></dt><dd>The plan every Task&#x27;s executions follow: an agent given a brief, its answer checked.</dd>
+<dt id="ToolSpec"><a href="#ToolSpec"><code>clew:ToolSpec</code></a> <span class="kind">class, a kind of prov:Plan</span></dt><dd>A tool as its server describes it.</dd>
+<dt id="ProposedTool"><a href="#ProposedTool"><code>clew:ProposedTool</code></a> <span class="kind">class, a kind of prov:Plan</span></dt><dd>A formula or code an agent proposed in an attempt, with what its method rests on.</dd>
+<dt id="Run"><a href="#Run"><code>clew:Run</code></a> <span class="kind">class, a kind of prov:Activity</span></dt><dd>One execution of a workflow, start to end.</dd>
+<dt id="AgentCall"><a href="#AgentCall"><code>clew:AgentCall</code></a> <span class="kind">class, a kind of prov:Activity</span></dt><dd>A tool call a Task&#x27;s agent made within an attempt.</dd>
+<dt id="Draft"><a href="#Draft"><code>clew:Draft</code></a> <span class="kind">class, a kind of prov:Activity</span></dt><dd>A cell of a Task agent&#x27;s session: what it wrote, run in order, and how it ended (applied, stopped at a line, checked, or submitted).</dd>
+<dt id="ArchitectTurn"><a href="#ArchitectTurn"><code>clew:ArchitectTurn</code></a> <span class="kind">class, a kind of prov:Activity</span></dt><dd>One turn of the architect, the agent that writes and revises a workflow: what it was asked, and what it answered.</dd>
+<dt id="Value"><a href="#Value"><code>clew:Value</code></a> <span class="kind">class, a kind of prov:Entity</span></dt><dd>A value a step produced, or an agent read or computed: a quantity, a text, or a collection.</dd>
+<dt id="Quantity"><a href="#Quantity"><code>clew:Quantity</code></a> <span class="kind">class, a kind of clew:Value</span></dt><dd>A value that is a number, with its unit.</dd>
+<dt id="Statement"><a href="#Statement"><code>clew:Statement</code></a> <span class="kind">class, a kind of prov:Entity</span></dt><dd>A proposition: quoting its source, or adopted with no evidence linked; given, or put to the test when an assessment evaluates it.</dd>
+<dt id="Resource"><a href="#Resource"><code>clew:Resource</code></a> <span class="kind">class, a kind of prov:Entity</span></dt><dd>A collection or document a workspace provides, with its fields.</dd>
+<dt id="Upload"><a href="#Upload"><code>clew:Upload</code></a> <span class="kind">class, a kind of prov:Entity</span></dt><dd>A file someone uploaded to a session.</dd>
+<dt id="Constant"><a href="#Constant"><code>clew:Constant</code></a> <span class="kind">class, a kind of prov:Entity</span></dt><dd>A value an architect wrote into a plan as it is (a city, a state&#x27;s code), neither quoted nor computed.</dd>
+<dt id="Utterance"><a href="#Utterance"><code>clew:Utterance</code></a> <span class="kind">class, a kind of prov:Entity</span></dt><dd>Something someone said, in their words.</dd>
+<dt id="Impasse"><a href="#Impasse"><code>clew:Impasse</code></a> <span class="kind">class, a kind of prov:Entity</span></dt><dd>A Task stopped for want of something, and what it needs to go on.</dd>
+<dt id="Appraisal"><a href="#Appraisal"><code>clew:Appraisal</code></a> <span class="kind">class, a kind of prov:Entity</span></dt><dd>A judgment of a source, a tool, or a claim: a confidence, and what it rests on.</dd>
+<dt id="Deviation"><a href="#Deviation"><code>clew:Deviation</code></a> <span class="kind">class, a kind of prov:Entity</span></dt><dd>A departure from one of arakni&#x27;s standards that a run went ahead with, raised for a person to accept or reject.</dd>
+<dt id="Resolution"><a href="#Resolution"><code>clew:Resolution</code></a> <span class="kind">class, a kind of prov:Entity</span></dt><dd>A person&#x27;s judgment of a deviation, accepted or rejected, and why.</dd>
+<dt id="Standard"><a href="#Standard"><code>clew:Standard</code></a> <span class="kind">class, a kind of owl:Thing</span></dt><dd>A standard arakni holds work to, which a deviation departs from.</dd>
+<dt id="Model"><a href="#Model"><code>clew:Model</code></a> <span class="kind">class, a kind of prov:SoftwareAgent</span></dt><dd>A language model an agent runs on.</dd>
+<dt id="McpServer"><a href="#McpServer"><code>clew:McpServer</code></a> <span class="kind">class, a kind of prov:SoftwareAgent</span></dt><dd>A Model Context Protocol server whose tools a workflow calls.</dd>
+</dl><h2>Standards</h2><dl>
+<dt id="QuantitiesQuoted"><a href="#QuantitiesQuoted"><code>clew:QuantitiesQuoted</code></a> <span class="kind">standard</span></dt><dd>Quantities are quoted from sources.</dd>
+<dt id="MethodsQuoted"><a href="#MethodsQuoted"><code>clew:MethodsQuoted</code></a> <span class="kind">standard</span></dt><dd>Methods are quoted from sources.</dd>
+<dt id="QuantitiesMatchQuotes"><a href="#QuantitiesMatchQuotes"><code>clew:QuantitiesMatchQuotes</code></a> <span class="kind">standard</span></dt><dd>Quantities match their quotes.</dd>
+<dt id="CertificationCandid"><a href="#CertificationCandid"><code>clew:CertificationCandid</code></a> <span class="kind">standard</span></dt><dd>An agent&#x27;s self-certification is candid.</dd>
+<dt id="QuantityNamesMatchUnits"><a href="#QuantityNamesMatchUnits"><code>clew:QuantityNamesMatchUnits</code></a> <span class="kind">standard</span></dt><dd>A quantity&#x27;s name says the unit it&#x27;s in.</dd>
+<dt id="MethodsFollowedAsQuoted"><a href="#MethodsFollowedAsQuoted"><code>clew:MethodsFollowedAsQuoted</code></a> <span class="kind">standard</span></dt><dd>A formula follows the method it quotes.</dd>
+<dt id="ConversionsChecked"><a href="#ConversionsChecked"><code>clew:ConversionsChecked</code></a> <span class="kind">standard</span></dt><dd>A unit conversion is checked.</dd>
+<dt id="ReadingsConfirmed"><a href="#ReadingsConfirmed"><code>clew:ReadingsConfirmed</code></a> <span class="kind">standard</span></dt><dd>A reading of someone&#x27;s words is confirmed by them.</dd>
+<dt id="QuantitiesPlausible"><a href="#QuantitiesPlausible"><code>clew:QuantitiesPlausible</code></a> <span class="kind">standard</span></dt><dd>A computed quantity is plausible.</dd>
+</dl>
+<h2>Sessions</h2><dl>
+<dt id="sessionArchitectTurn"><a href="#sessionArchitectTurn"><code>clew:sessionArchitectTurn</code></a> <span class="kind">relation</span></dt><dd>Each of a session&#x27;s architect turns.</dd>
+<dt id="sessionWorkflowSource"><a href="#sessionWorkflowSource"><code>clew:sessionWorkflowSource</code></a> <span class="kind">value</span></dt><dd>A session&#x27;s workflow, as Python, each step annotated with its status.</dd>
+</dl>
+<h2>Architect turns</h2><dl>
+<dt id="turnCells"><a href="#turnCells"><code>clew:turnCells</code></a> <span class="kind">JSON</span></dt><dd>The architect&#x27;s cells that turn, as it wrote them, each with arakni&#x27;s answer; the last, its reply, unanswered.</dd>
+<dt id="turnContextPolicy"><a href="#turnContextPolicy"><code>clew:turnContextPolicy</code></a> <span class="kind">JSON</span></dt><dd>Which workspace context the architect was given.</dd>
+<dt id="turnMode"><a href="#turnMode"><code>clew:turnMode</code></a> <span class="kind">value</span></dt><dd>What a turn was for: propose, revise, or discuss.</dd>
+<dt id="turnQuestion"><a href="#turnQuestion"><code>clew:turnQuestion</code></a> <span class="kind">value</span></dt><dd>What the person asked, that turn.</dd>
+<dt id="turnRejectedProposals"><a href="#turnRejectedProposals"><code>clew:turnRejectedProposals</code></a> <span class="kind">JSON</span></dt><dd>The architect&#x27;s responses that turn the checks turned back, each with its issues.</dd>
+<dt id="turnResponse"><a href="#turnResponse"><code>clew:turnResponse</code></a> <span class="kind">value</span></dt><dd>The architect&#x27;s response, that turn.</dd>
+<dt id="turnThinking"><a href="#turnThinking"><code>clew:turnThinking</code></a> <span class="kind">JSON</span></dt><dd>The architect&#x27;s reasoning that turn, as its model gave it.</dd>
+</dl>
+<h2>Utterances</h2><dl>
+<dt id="utteranceText"><a href="#utteranceText"><code>clew:utteranceText</code></a> <span class="kind">value</span></dt><dd>What someone said.</dd>
+<dt id="utteranceTurnId"><a href="#utteranceTurnId"><code>clew:utteranceTurnId</code></a> <span class="kind">value</span></dt><dd>The turn an utterance belongs to.</dd>
+</dl>
+<h2>Steps</h2><dl>
+<dt id="stepActivity"><a href="#stepActivity"><code>clew:stepActivity</code></a> <span class="kind">value</span></dt><dd>The activity a step calls.</dd>
+<dt id="stepApprovedBy"><a href="#stepApprovedBy"><code>clew:stepApprovedBy</code></a> <span class="kind">relation</span></dt><dd>Who approved a step that sends or writes something.</dd>
+<dt id="stepArguments"><a href="#stepArguments"><code>clew:stepArguments</code></a> <span class="kind">JSON</span></dt><dd>A step&#x27;s arguments, as written.</dd>
+<dt id="stepDependsOn"><a href="#stepDependsOn"><code>clew:stepDependsOn</code></a> <span class="kind">relation</span></dt><dd>A step this step depends on.</dd>
+<dt id="stepEndorsedBy"><a href="#stepEndorsedBy"><code>clew:stepEndorsedBy</code></a> <span class="kind">relation</span></dt><dd>Who accepted the architect&#x27;s assumption a step states, approving its proposal.</dd>
+<dt id="stepFeeds"><a href="#stepFeeds"><code>clew:stepFeeds</code></a> <span class="kind">relation</span></dt><dd>A step this step&#x27;s outputs feed.</dd>
+<dt id="stepIsProduct"><a href="#stepIsProduct"><code>clew:stepIsProduct</code></a> <span class="kind">value</span></dt><dd>Whether a step is what its workflow returns.</dd>
+<dt id="stepOutputs"><a href="#stepOutputs"><code>clew:stepOutputs</code></a> <span class="kind">JSON</span></dt><dd>A step&#x27;s outputs, each with its name and type.</dd>
+<dt id="stepPreviousRevision"><a href="#stepPreviousRevision"><code>clew:stepPreviousRevision</code></a> <span class="kind">value</span></dt><dd>A step&#x27;s previous revision.</dd>
+<dt id="stepRefusedBy"><a href="#stepRefusedBy"><code>clew:stepRefusedBy</code></a> <span class="kind">relation</span></dt><dd>Who refused a step that sends or writes something.</dd>
+<dt id="stepRevisionId"><a href="#stepRevisionId"><code>clew:stepRevisionId</code></a> <span class="kind">value</span></dt><dd>A step revision&#x27;s identifier.</dd>
+<dt id="stepSideEffects"><a href="#stepSideEffects"><code>clew:stepSideEffects</code></a> <span class="kind">value</span></dt><dd>Whether a step sends or writes anything.</dd>
+<dt id="stepSourceText"><a href="#stepSourceText"><code>clew:stepSourceText</code></a> <span class="kind">value</span></dt><dd>A step&#x27;s line, or lines, of its workflow.</dd>
+<dt id="stepStatus"><a href="#stepStatus"><code>clew:stepStatus</code></a> <span class="kind">value</span></dt><dd>A step&#x27;s status: planned, done, failed, assessed, and so on.</dd>
+<dt id="stepStatusDetail"><a href="#stepStatusDetail"><code>clew:stepStatusDetail</code></a> <span class="kind">value</span></dt><dd>A step&#x27;s status, in words.</dd>
+</dl>
+<h2>Plans</h2><dl>
+<dt id="planActivity"><a href="#planActivity"><code>clew:planActivity</code></a> <span class="kind">value</span></dt><dd>The activity a plan describes.</dd>
+<dt id="planDescription"><a href="#planDescription"><code>clew:planDescription</code></a> <span class="kind">value</span></dt><dd>What a plan&#x27;s activity does.</dd>
+<dt id="planInputs"><a href="#planInputs"><code>clew:planInputs</code></a> <span class="kind">JSON</span></dt><dd>A plan&#x27;s inputs, each with its name and type.</dd>
+<dt id="planOutputs"><a href="#planOutputs"><code>clew:planOutputs</code></a> <span class="kind">JSON</span></dt><dd>A plan&#x27;s outputs, each with its name and type.</dd>
+<dt id="planSideEffects"><a href="#planSideEffects"><code>clew:planSideEffects</code></a> <span class="kind">value</span></dt><dd>Whether a plan&#x27;s activity sends or writes anything.</dd>
+<dt id="planVersion"><a href="#planVersion"><code>clew:planVersion</code></a> <span class="kind">value</span></dt><dd>A plan&#x27;s version.</dd>
+</dl>
+<h2>Tasks</h2><dl>
+<dt id="taskInput"><a href="#taskInput"><code>clew:taskInput</code></a> <span class="kind">relation</span></dt><dd>A Task&#x27;s agent&#x27;s work, as the Task takes it in.</dd>
+<dt id="taskMayUse"><a href="#taskMayUse"><code>clew:taskMayUse</code></a> <span class="kind">relation</span></dt><dd>A plan a Task&#x27;s agent may call.</dd>
+<dt id="taskOutputAdopts"><a href="#taskOutputAdopts"><code>clew:taskOutputAdopts</code></a> <span class="kind">relation</span></dt><dd>The Task that adopts this formula&#x27;s or work&#x27;s result as its output.</dd>
+</dl>
+<h2>Runs</h2><dl>
+<dt id="runContinues"><a href="#runContinues"><code>clew:runContinues</code></a> <span class="kind">relation</span></dt><dd>The earlier run a run resumes.</dd>
+<dt id="runOutcome"><a href="#runOutcome"><code>clew:runOutcome</code></a> <span class="kind">value</span></dt><dd>How a run ended.</dd>
+</dl>
+<h2>Executions</h2><dl>
+<dt id="executionCheck"><a href="#executionCheck"><code>clew:executionCheck</code></a> <span class="kind">value</span></dt><dd>That an attempt was a check, not a submission, and its number among the Task&#x27;s checks: never its Task&#x27;s outcome.</dd>
+<dt id="executionError"><a href="#executionError"><code>clew:executionError</code></a> <span class="kind">value</span></dt><dd>Why an execution failed.</dd>
+<dt id="executionGenerations"><a href="#executionGenerations"><code>clew:executionGenerations</code></a> <span class="kind">JSON</span></dt><dd>The id of each output an execution generated, by name.</dd>
+<dt id="executionId"><a href="#executionId"><code>clew:executionId</code></a> <span class="kind">value</span></dt><dd>An execution&#x27;s lasting identifier.</dd>
+<dt id="executionOutcome"><a href="#executionOutcome"><code>clew:executionOutcome</code></a> <span class="kind">value</span></dt><dd>How an execution ended: succeeded, failed, or refused.</dd>
+<dt id="executionRequestDigest"><a href="#executionRequestDigest"><code>clew:executionRequestDigest</code></a> <span class="kind">value</span></dt><dd>A digest of the request an execution made.</dd>
+<dt id="executionResponseDigest"><a href="#executionResponseDigest"><code>clew:executionResponseDigest</code></a> <span class="kind">value</span></dt><dd>A digest of the response an execution received.</dd>
+<dt id="executionReusedIn"><a href="#executionReusedIn"><code>clew:executionReusedIn</code></a> <span class="kind">relation</span></dt><dd>A later run that reused a step&#x27;s result.</dd>
+<dt id="executionStepRevision"><a href="#executionStepRevision"><code>clew:executionStepRevision</code></a> <span class="kind">value</span></dt><dd>The revision of its step an execution ran.</dd>
+<dt id="executionSubmission"><a href="#executionSubmission"><code>clew:executionSubmission</code></a> <span class="kind">value</span></dt><dd>A session&#x27;s submission, numbered: the Task&#x27;s attempts, as people count them.</dd>
+</dl>
+<h2>A Task&#x27;s agent</h2><dl>
+<dt id="agentAnswer"><a href="#agentAnswer"><code>clew:agentAnswer</code></a> <span class="kind">value</span></dt><dd>The answer a Task&#x27;s agent gave in an attempt, as written.</dd>
+<dt id="agentContextPolicy"><a href="#agentContextPolicy"><code>clew:agentContextPolicy</code></a> <span class="kind">JSON</span></dt><dd>Which workspace context a Task&#x27;s agent was given.</dd>
+<dt id="agentMessages"><a href="#agentMessages"><code>clew:agentMessages</code></a> <span class="kind">JSON</span></dt><dd>The messages of an attempt: the agent&#x27;s instructions, its brief, feedback, and its answers.</dd>
+<dt id="agentReview"><a href="#agentReview"><code>clew:agentReview</code></a> <span class="kind">JSON</span></dt><dd>A reviewing agent&#x27;s judgment of an attempt&#x27;s certified work.</dd>
+<dt id="agentSelfCertification"><a href="#agentSelfCertification"><code>clew:agentSelfCertification</code></a> <span class="kind">JSON</span></dt><dd>The agent&#x27;s own certification of its Task&#x27;s criteria: each criterion, and whether it said it was met.</dd>
+<dt id="agentThinking"><a href="#agentThinking"><code>clew:agentThinking</code></a> <span class="kind">JSON</span></dt><dd>An agent&#x27;s reasoning, as its model gave it.</dd>
+</dl>
+<h2>Checks</h2><dl>
+<dt id="checkCandor"><a href="#checkCandor"><code>clew:checkCandor</code></a> <span class="kind">value</span></dt><dd>Whether an agent&#x27;s self-certification matched what arakni&#x27;s checks found: candid, or overclaimed.</dd>
+<dt id="checkCaveats"><a href="#checkCaveats"><code>clew:checkCaveats</code></a> <span class="kind">JSON</span></dt><dd>What the checking policy accepted in an attempt, each said.</dd>
+<dt id="checkCertified"><a href="#checkCertified"><code>clew:checkCertified</code></a> <span class="kind">value</span></dt><dd>Whether arakni&#x27;s checks certified an attempt&#x27;s work.</dd>
+<dt id="checkFindings"><a href="#checkFindings"><code>clew:checkFindings</code></a> <span class="kind">JSON</span></dt><dd>Each of arakni&#x27;s checks of an attempt: what it checked, of which output, and whether it passed.</dd>
+<dt id="checkPolicy"><a href="#checkPolicy"><code>clew:checkPolicy</code></a> <span class="kind">value</span></dt><dd>The policy the checks applied: strict, standard, or exploratory.</dd>
+</dl>
+<h2>Impasses</h2><dl>
+<dt id="impasseNeeds"><a href="#impasseNeeds"><code>clew:impasseNeeds</code></a> <span class="kind">value</span></dt><dd>What a stopped Task needs to go on, as its agent said.</dd>
+<dt id="impasseRecognizedBy"><a href="#impasseRecognizedBy"><code>clew:impasseRecognizedBy</code></a> <span class="kind">value</span></dt><dd>Who recognized an impasse.</dd>
+</dl>
+<h2>Values</h2><dl>
+<dt id="valueCheckVerdict"><a href="#valueCheckVerdict"><code>clew:valueCheckVerdict</code></a> <span class="kind">value</span></dt><dd>The checks&#x27; verdict on a value: checked, flagged, computed, or unchecked.</dd>
+<dt id="valueComputedBy"><a href="#valueComputedBy"><code>clew:valueComputedBy</code></a> <span class="kind">value</span></dt><dd>The formula that computed a value.</dd>
+<dt id="valueLineageKind"><a href="#valueLineageKind"><code>clew:valueLineageKind</code></a> <span class="kind">value</span></dt><dd>Where a value came from: extraction (read from a source), derivation (computed), inference, or assumption.</dd>
+<dt id="valueOutputOf"><a href="#valueOutputOf"><code>clew:valueOutputOf</code></a> <span class="kind">value</span></dt><dd>The step output a value is.</dd>
+<dt id="valuePreview"><a href="#valuePreview"><code>clew:valuePreview</code></a> <span class="kind">value</span></dt><dd>A text value&#x27;s first words.</dd>
+<dt id="valueRationale"><a href="#valueRationale"><code>clew:valueRationale</code></a> <span class="kind">value</span></dt><dd>Why a value or a statement adopted with no evidence linked is reasonable, as the one who adopted it said: a reason, never a standing.</dd>
+<dt id="valueSummary"><a href="#valueSummary"><code>clew:valueSummary</code></a> <span class="kind">value</span></dt><dd>A value, in brief: a quantity with its unit, or a text&#x27;s size.</dd>
+</dl>
+<h2>Quantities</h2><dl>
+<dt id="quantityNameDeviationNote"><a href="#quantityNameDeviationNote"><code>clew:quantityNameDeviationNote</code></a> <span class="kind">value</span></dt><dd>What a quantity&#x27;s name says of its unit, where it says another unit than the quantity is in.</dd>
+<dt id="quantityPlausibilityNote"><a href="#quantityPlausibilityNote"><code>clew:quantityPlausibilityNote</code></a> <span class="kind">value</span></dt><dd>Why a computed quantity can&#x27;t be, or is suspect: a negative duration, or a subtraction of positive quantities gone negative.</dd>
+</dl>
+<h2>Proposed tools</h2><dl>
+<dt id="proposedToolCheckVerdict"><a href="#proposedToolCheckVerdict"><code>clew:proposedToolCheckVerdict</code></a> <span class="kind">value</span></dt><dd>The checks&#x27; verdict on a proposed tool.</dd>
+<dt id="proposedToolCode"><a href="#proposedToolCode"><code>clew:proposedToolCode</code></a> <span class="kind">value</span></dt><dd>A proposed tool&#x27;s code.</dd>
+<dt id="proposedToolExamples"><a href="#proposedToolExamples"><code>clew:proposedToolExamples</code></a> <span class="kind">JSON</span></dt><dd>A proposed tool&#x27;s worked examples.</dd>
+<dt id="proposedToolFormula"><a href="#proposedToolFormula"><code>clew:proposedToolFormula</code></a> <span class="kind">value</span></dt><dd>A proposed tool&#x27;s formula.</dd>
+<dt id="proposedToolInputs"><a href="#proposedToolInputs"><code>clew:proposedToolInputs</code></a> <span class="kind">JSON</span></dt><dd>A proposed tool&#x27;s inputs.</dd>
+<dt id="proposedToolKind"><a href="#proposedToolKind"><code>clew:proposedToolKind</code></a> <span class="kind">value</span></dt><dd>What a proposed tool is: a formula, or code.</dd>
+<dt id="proposedToolLineageKind"><a href="#proposedToolLineageKind"><code>clew:proposedToolLineageKind</code></a> <span class="kind">value</span></dt><dd>Where a proposed tool&#x27;s method came from: extraction (quoted from a source), or devised.</dd>
+<dt id="proposedToolOutputUnit"><a href="#proposedToolOutputUnit"><code>clew:proposedToolOutputUnit</code></a> <span class="kind">value</span></dt><dd>The unit of a proposed tool&#x27;s result.</dd>
+<dt id="proposedToolPurpose"><a href="#proposedToolPurpose"><code>clew:proposedToolPurpose</code></a> <span class="kind">value</span></dt><dd>What a proposed tool is for.</dd>
+<dt id="proposedToolSupport"><a href="#proposedToolSupport"><code>clew:proposedToolSupport</code></a> <span class="kind">JSON</span></dt><dd>What a proposed tool&#x27;s method rests on: a quote of its source, a unit conversion, or what it assumes.</dd>
+</dl>
+<h2>Resources</h2><dl>
+<dt id="resourceFields"><a href="#resourceFields"><code>clew:resourceFields</code></a> <span class="kind">JSON</span></dt><dd>A resource&#x27;s fields, each with its name and type.</dd>
+</dl>
+<h2>Uploads</h2><dl>
+<dt id="uploadFileName"><a href="#uploadFileName"><code>clew:uploadFileName</code></a> <span class="kind">value</span></dt><dd>An uploaded file&#x27;s name.</dd>
+</dl>
+<h2>Assessments</h2><dl>
+<dt id="assessmentBearing"><a href="#assessmentBearing"><code>clew:assessmentBearing</code></a> <span class="kind">value</span></dt><dd>How an assessment bears on its hypothesis: supports, refutes, or undetermined.</dd>
+<dt id="assessmentCondition"><a href="#assessmentCondition"><code>clew:assessmentCondition</code></a> <span class="kind">value</span></dt><dd>An assessment&#x27;s condition, as evaluated.</dd>
+<dt id="assessmentEvaluates"><a href="#assessmentEvaluates"><code>clew:assessmentEvaluates</code></a> <span class="kind">relation</span></dt><dd>The hypothesis an assessment evaluates.</dd>
+<dt id="assessmentEvidenceLinks"><a href="#assessmentEvidenceLinks"><code>clew:assessmentEvidenceLinks</code></a> <span class="kind">JSON</span></dt><dd>Each piece of evidence an assessment weighed: how it bears, and how strongly.</dd>
+<dt id="assessmentMargin"><a href="#assessmentMargin"><code>clew:assessmentMargin</code></a> <span class="kind">value</span></dt><dd>By how much an assessment&#x27;s condition held, or failed.</dd>
+<dt id="assessmentMethod"><a href="#assessmentMethod"><code>clew:assessmentMethod</code></a> <span class="kind">value</span></dt><dd>How a condition bears on its hypothesis: true_iff (necessary and sufficient), true_if (sufficient), true_only_if (necessary), or false_if (sufficient against).</dd>
+</dl>
+<h2>Appraisals</h2><dl>
+<dt id="appraisalBasis"><a href="#appraisalBasis"><code>clew:appraisalBasis</code></a> <span class="kind">value</span></dt><dd>What an appraisal rests on, such as cross-checking.</dd>
+<dt id="appraisalConfidence"><a href="#appraisalConfidence"><code>clew:appraisalConfidence</code></a> <span class="kind">value</span></dt><dd>An appraisal&#x27;s confidence, from 0 to 1.</dd>
+<dt id="appraisalCurrent"><a href="#appraisalCurrent"><code>clew:appraisalCurrent</code></a> <span class="kind">value</span></dt><dd>Whether an appraisal is current, or superseded.</dd>
+<dt id="appraisalInformationCredibility"><a href="#appraisalInformationCredibility"><code>clew:appraisalInformationCredibility</code></a> <span class="kind">value</span></dt><dd>The credibility of the information appraised, on the Admiralty scale (1 to 6).</dd>
+<dt id="appraisalOf"><a href="#appraisalOf"><code>clew:appraisalOf</code></a> <span class="kind">relation</span></dt><dd>What an appraisal judges: a source, a tool, or a claim.</dd>
+<dt id="appraisalReviewBy"><a href="#appraisalReviewBy"><code>clew:appraisalReviewBy</code></a> <span class="kind">value</span></dt><dd>When an appraisal is due for review.</dd>
+<dt id="appraisalSourceReliability"><a href="#appraisalSourceReliability"><code>clew:appraisalSourceReliability</code></a> <span class="kind">value</span></dt><dd>The reliability of the source appraised, on the Admiralty scale (A to F).</dd>
+<dt id="appraisalWeight"><a href="#appraisalWeight"><code>clew:appraisalWeight</code></a> <span class="kind">value</span></dt><dd>How much an appraisal counts among others.</dd>
+</dl>
+<h2>Deviations</h2><dl>
+<dt id="deviationConcerns"><a href="#deviationConcerns"><code>clew:deviationConcerns</code></a> <span class="kind">relation</span></dt><dd>What a deviation is about: a value, a formula, or an attempt.</dd>
+<dt id="deviationDetails"><a href="#deviationDetails"><code>clew:deviationDetails</code></a> <span class="kind">JSON</span></dt><dd>What to judge a deviation by, each detail marked: ✓ certified, ✗ failed, · what it is.</dd>
+<dt id="deviationStandard"><a href="#deviationStandard"><code>clew:deviationStandard</code></a> <span class="kind">relation</span></dt><dd>The standard a deviation departs from.</dd>
+<dt id="deviationStatus"><a href="#deviationStatus"><code>clew:deviationStatus</code></a> <span class="kind">value</span></dt><dd>Whether a deviation is pending, accepted, or rejected.</dd>
+</dl>
+<h2>Resolutions</h2><dl>
+<dt id="resolutionOf"><a href="#resolutionOf"><code>clew:resolutionOf</code></a> <span class="kind">relation</span></dt><dd>The deviation a resolution judges.</dd>
+<dt id="resolutionOutcome"><a href="#resolutionOutcome"><code>clew:resolutionOutcome</code></a> <span class="kind">value</span></dt><dd>How a person judged a deviation: accepted, or rejected.</dd>
+</dl>
+<h2>Relations</h2><dl>
+<dt id="callName"><a href="#callName"><code>clew:callName</code></a> <span class="kind">value</span></dt><dd>The name a Task&#x27;s agent gave its call, in its session.</dd>
+<dt id="calledTool"><a href="#calledTool"><code>clew:calledTool</code></a> <span class="kind">relation</span></dt><dd>The tool an execution called.</dd>
+<dt id="citesUnverified"><a href="#citesUnverified"><code>clew:citesUnverified</code></a> <span class="kind">relation</span></dt><dd>A source a value cites that the checks didn&#x27;t verify.</dd>
+<dt id="draftCell"><a href="#draftCell"><code>clew:draftCell</code></a> <span class="kind">value</span></dt><dd>A draft&#x27;s cell, as the agent wrote it.</dd>
+<dt id="draftOutcome"><a href="#draftOutcome"><code>clew:draftOutcome</code></a> <span class="kind">value</span></dt><dd>How a draft ended: applied, stopped, checked, or submitted.</dd>
+<dt id="draftStopped"><a href="#draftStopped"><code>clew:draftStopped</code></a> <span class="kind">value</span></dt><dd>Where a serious error stopped a draft, and why.</dd>
+<dt id="executedAs"><a href="#executedAs"><code>clew:executedAs</code></a> <span class="kind">relation</span></dt><dd>An execution of a step.</dd>
+<dt id="globalId"><a href="#globalId"><code>clew:globalId</code></a> <span class="kind">value</span></dt><dd>An entity&#x27;s lasting identifier, the same in every session.</dd>
+<dt id="partOf"><a href="#partOf"><code>clew:partOf</code></a> <span class="kind">relation</span></dt><dd>What something is part of: a tool call, its attempt; a step, the step it&#x27;s grouped in.</dd>
+<dt id="proposedIn"><a href="#proposedIn"><code>clew:proposedIn</code></a> <span class="kind">relation</span></dt><dd>Where something was proposed: an architect&#x27;s turn, or an attempt.</dd>
+<dt id="statementEndorsedBy"><a href="#statementEndorsedBy"><code>clew:statementEndorsedBy</code></a> <span class="kind">relation</span></dt><dd>Someone who endorses a statement under test.</dd>
+<dt id="statementFormalizes"><a href="#statementFormalizes"><code>clew:statementFormalizes</code></a> <span class="kind">relation</span></dt><dd>The utterance a statement under test formalizes.</dd>
+<dt id="statementGiven"><a href="#statementGiven"><code>clew:statementGiven</code></a> <span class="kind">relation</span></dt><dd>A value or statement a hypothesis is given: each assumed upstream of its assessments, by the plan&#x27;s dependencies, and each it names directly. Computed by arakni from the plan.</dd>
+<dt id="supportedBy"><a href="#supportedBy"><code>clew:supportedBy</code></a> <span class="kind">relation</span></dt><dd>A source that supports a value, verified by arakni&#x27;s checks.</dd>
+<dt id="toolName"><a href="#toolName"><code>clew:toolName</code></a> <span class="kind">value</span></dt><dd>A tool&#x27;s name.</dd>
+</dl>
+<h2>Deprecated</h2><dl>
+<dt id="Hypothesis"><a href="#Hypothesis"><code>clew:Hypothesis</code></a> <span class="kind">deprecated class</span></dt><dd>Deprecated in 0.6.0: use clew:Statement.</dd>
+<dt id="hypothesisFormalizes"><a href="#hypothesisFormalizes"><code>clew:hypothesisFormalizes</code></a> <span class="kind">deprecated relation</span></dt><dd>Deprecated in 0.6.0: use clew:statementFormalizes.</dd>
+<dt id="hypothesisEndorsedBy"><a href="#hypothesisEndorsedBy"><code>clew:hypothesisEndorsedBy</code></a> <span class="kind">deprecated relation</span></dt><dd>Deprecated in 0.6.0: use clew:statementEndorsedBy.</dd>
+<dt id="hypothesisAssumes"><a href="#hypothesisAssumes"><code>clew:hypothesisAssumes</code></a> <span class="kind">deprecated relation</span></dt><dd>Deprecated in 0.6.0: use clew:statementGiven.</dd>
+<dt id="stepAssumptionAcceptedBy"><a href="#stepAssumptionAcceptedBy"><code>clew:stepAssumptionAcceptedBy</code></a> <span class="kind">deprecated relation</span></dt><dd>Deprecated in 0.6.0: use clew:stepEndorsedBy.</dd>
+<dt id="valueAssumption"><a href="#valueAssumption"><code>clew:valueAssumption</code></a> <span class="kind">deprecated value</span></dt><dd>Deprecated in 0.6.0: use clew:valueRationale.</dd>
+<dt id="valueAssumedBy"><a href="#valueAssumedBy"><code>clew:valueAssumedBy</code></a> <span class="kind">deprecated value</span></dt><dd>Deprecated in 0.6.0.</dd>
+</dl>
+</body></html>

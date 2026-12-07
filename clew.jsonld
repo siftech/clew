@@ -1,0 +1,1684 @@
+{
+  "@context": {
+    "clew": "https://w3id.org/clew#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "provone": "http://purl.dataone.org/provone/2015/01/15/ontology#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "dcterms": "http://purl.org/dc/terms/"
+  },
+  "@graph": [
+    {
+      "@id": "https://w3id.org/clew",
+      "@type": "owl:Ontology",
+      "dcterms:title": "clew: provenance for agentic workflows",
+      "dcterms:description": "The vocabulary of arakni's records: what a workflow is, how each step ran, where each value came from and how it was checked, and how people judged what departed from the standards. It extends W3C PROV-O and ProvONE; every term says its family first, then its role.",
+      "owl:versionInfo": "0.9.0",
+      "dcterms:creator": "SIFT",
+      "dcterms:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "clew:Session",
+      "@type": "owl:Class",
+      "rdfs:label": "Session",
+      "rdfs:comment": "A conversation with arakni, as one record: its workflow, every run of it, what was said, and what was decided.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Bundle"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Step",
+      "@type": "owl:Class",
+      "rdfs:label": "Step",
+      "rdfs:comment": "One step of a workflow, by its name in the plan: a call of an activity, a Task, a hypothesis, or an assessment.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "provone:Program"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Task",
+      "@type": "owl:Class",
+      "rdfs:label": "Task",
+      "rdfs:comment": "A step an agent carries out: a purpose, criteria for being done, the inputs and tools it may use, and the outputs it must give, each checked by arakni.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "clew:Step"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Assessment",
+      "@type": "owl:Class",
+      "rdfs:label": "Assessment",
+      "rdfs:comment": "A condition over step outputs that bears on a hypothesis: supporting it, refuting it, or leaving it undetermined.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "clew:Step"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:TaskActivity",
+      "@type": "owl:Class",
+      "rdfs:label": "TaskActivity",
+      "rdfs:comment": "The plan every Task's executions follow: an agent given a brief, its answer checked.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Plan"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:ToolSpec",
+      "@type": "owl:Class",
+      "rdfs:label": "ToolSpec",
+      "rdfs:comment": "A tool as its server describes it.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Plan"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:ProposedTool",
+      "@type": "owl:Class",
+      "rdfs:label": "ProposedTool",
+      "rdfs:comment": "A formula or code an agent proposed in an attempt, with what its method rests on.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Plan"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Run",
+      "@type": "owl:Class",
+      "rdfs:label": "Run",
+      "rdfs:comment": "One execution of a workflow, start to end.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Activity"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:AgentCall",
+      "@type": "owl:Class",
+      "rdfs:label": "AgentCall",
+      "rdfs:comment": "A tool call a Task's agent made within an attempt.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Activity"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Draft",
+      "@type": "owl:Class",
+      "rdfs:label": "Draft",
+      "rdfs:comment": "A cell of a Task agent's session: what it wrote, run in order, and how it ended (applied, stopped at a line, checked, or submitted).",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Activity"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:ArchitectTurn",
+      "@type": "owl:Class",
+      "rdfs:label": "ArchitectTurn",
+      "rdfs:comment": "One turn of the architect, the agent that writes and revises a workflow: what it was asked, and what it answered.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Activity"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Value",
+      "@type": "owl:Class",
+      "rdfs:label": "Value",
+      "rdfs:comment": "A value a step produced, or an agent read or computed: a quantity, a text, or a collection.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Entity"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Quantity",
+      "@type": "owl:Class",
+      "rdfs:label": "Quantity",
+      "rdfs:comment": "A value that is a number, with its unit.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "clew:Value"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Statement",
+      "@type": "owl:Class",
+      "rdfs:label": "Statement",
+      "rdfs:comment": "A proposition: quoting its source, or adopted with no evidence linked; given, or put to the test when an assessment evaluates it.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Entity"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Resource",
+      "@type": "owl:Class",
+      "rdfs:label": "Resource",
+      "rdfs:comment": "A collection or document a workspace provides, with its fields.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Entity"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Upload",
+      "@type": "owl:Class",
+      "rdfs:label": "Upload",
+      "rdfs:comment": "A file someone uploaded to a session.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Entity"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Constant",
+      "@type": "owl:Class",
+      "rdfs:label": "Constant",
+      "rdfs:comment": "A value an architect wrote into a plan as it is (a city, a state's code), neither quoted nor computed.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Entity"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Utterance",
+      "@type": "owl:Class",
+      "rdfs:label": "Utterance",
+      "rdfs:comment": "Something someone said, in their words.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Entity"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Impasse",
+      "@type": "owl:Class",
+      "rdfs:label": "Impasse",
+      "rdfs:comment": "A Task stopped for want of something, and what it needs to go on.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Entity"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Appraisal",
+      "@type": "owl:Class",
+      "rdfs:label": "Appraisal",
+      "rdfs:comment": "A judgment of a source, a tool, or a claim: a confidence, and what it rests on.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Entity"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Deviation",
+      "@type": "owl:Class",
+      "rdfs:label": "Deviation",
+      "rdfs:comment": "A departure from one of arakni's standards that a run went ahead with, raised for a person to accept or reject.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Entity"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Resolution",
+      "@type": "owl:Class",
+      "rdfs:label": "Resolution",
+      "rdfs:comment": "A person's judgment of a deviation, accepted or rejected, and why.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Entity"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Standard",
+      "@type": "owl:Class",
+      "rdfs:label": "Standard",
+      "rdfs:comment": "A standard arakni holds work to, which a deviation departs from.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "owl:Thing"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Model",
+      "@type": "owl:Class",
+      "rdfs:label": "Model",
+      "rdfs:comment": "A language model an agent runs on.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:SoftwareAgent"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:McpServer",
+      "@type": "owl:Class",
+      "rdfs:label": "McpServer",
+      "rdfs:comment": "A Model Context Protocol server whose tools a workflow calls.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:SoftwareAgent"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:agentAnswer",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "agentAnswer",
+      "rdfs:comment": "The answer a Task's agent gave in an attempt, as written.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:agentContextPolicy",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "agentContextPolicy",
+      "rdfs:comment": "Which workspace context a Task's agent was given.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:agentMessages",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "agentMessages",
+      "rdfs:comment": "The messages of an attempt: the agent's instructions, its brief, feedback, and its answers.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:agentReview",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "agentReview",
+      "rdfs:comment": "A reviewing agent's judgment of an attempt's certified work.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:agentSelfCertification",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "agentSelfCertification",
+      "rdfs:comment": "The agent's own certification of its Task's criteria: each criterion, and whether it said it was met.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:agentThinking",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "agentThinking",
+      "rdfs:comment": "An agent's reasoning, as its model gave it.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:appraisalBasis",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "appraisalBasis",
+      "rdfs:comment": "What an appraisal rests on, such as cross-checking.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:appraisalConfidence",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "appraisalConfidence",
+      "rdfs:comment": "An appraisal's confidence, from 0 to 1.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:appraisalCurrent",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "appraisalCurrent",
+      "rdfs:comment": "Whether an appraisal is current, or superseded.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:appraisalInformationCredibility",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "appraisalInformationCredibility",
+      "rdfs:comment": "The credibility of the information appraised, on the Admiralty scale (1 to 6).",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:appraisalOf",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "appraisalOf",
+      "rdfs:comment": "What an appraisal judges: a source, a tool, or a claim.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:appraisalReviewBy",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "appraisalReviewBy",
+      "rdfs:comment": "When an appraisal is due for review.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:appraisalSourceReliability",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "appraisalSourceReliability",
+      "rdfs:comment": "The reliability of the source appraised, on the Admiralty scale (A to F).",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:appraisalWeight",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "appraisalWeight",
+      "rdfs:comment": "How much an appraisal counts among others.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:assessmentBearing",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "assessmentBearing",
+      "rdfs:comment": "How an assessment bears on its hypothesis: supports, refutes, or undetermined.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:assessmentCondition",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "assessmentCondition",
+      "rdfs:comment": "An assessment's condition, as evaluated.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:assessmentEvaluates",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "assessmentEvaluates",
+      "rdfs:comment": "The hypothesis an assessment evaluates.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:assessmentEvidenceLinks",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "assessmentEvidenceLinks",
+      "rdfs:comment": "Each piece of evidence an assessment weighed: how it bears, and how strongly.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:assessmentMargin",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "assessmentMargin",
+      "rdfs:comment": "By how much an assessment's condition held, or failed.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:assessmentMethod",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "assessmentMethod",
+      "rdfs:comment": "How a condition bears on its hypothesis: true_iff (necessary and sufficient), true_if (sufficient), true_only_if (necessary), or false_if (sufficient against).",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:callName",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "callName",
+      "rdfs:comment": "The name a Task's agent gave its call, in its session.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:calledTool",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "calledTool",
+      "rdfs:comment": "The tool an execution called.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:checkCandor",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "checkCandor",
+      "rdfs:comment": "Whether an agent's self-certification matched what arakni's checks found: candid, or overclaimed.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:checkCaveats",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "checkCaveats",
+      "rdfs:comment": "What the checking policy accepted in an attempt, each said.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:checkCertified",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "checkCertified",
+      "rdfs:comment": "Whether arakni's checks certified an attempt's work.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:checkFindings",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "checkFindings",
+      "rdfs:comment": "Each of arakni's checks of an attempt: what it checked, of which output, and whether it passed.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:checkPolicy",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "checkPolicy",
+      "rdfs:comment": "The policy the checks applied: strict, standard, or exploratory.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:citesUnverified",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "citesUnverified",
+      "rdfs:comment": "A source a value cites that the checks didn't verify.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:deviationConcerns",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "deviationConcerns",
+      "rdfs:comment": "What a deviation is about: a value, a formula, or an attempt.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:deviationDetails",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "deviationDetails",
+      "rdfs:comment": "What to judge a deviation by, each detail marked: ✓ certified, ✗ failed, · what it is.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:deviationStandard",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "deviationStandard",
+      "rdfs:comment": "The standard a deviation departs from.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "clew:Standard"
+      }
+    },
+    {
+      "@id": "clew:deviationStatus",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "deviationStatus",
+      "rdfs:comment": "Whether a deviation is pending, accepted, or rejected.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:draftCell",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "draftCell",
+      "rdfs:comment": "A draft's cell, as the agent wrote it.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:draftOutcome",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "draftOutcome",
+      "rdfs:comment": "How a draft ended: applied, stopped, checked, or submitted.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:draftStopped",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "draftStopped",
+      "rdfs:comment": "Where a serious error stopped a draft, and why.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:executedAs",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "executedAs",
+      "rdfs:comment": "An execution of a step.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:executionCheck",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "executionCheck",
+      "rdfs:comment": "That an attempt was a check, not a submission, and its number among the Task's checks: never its Task's outcome.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:executionError",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "executionError",
+      "rdfs:comment": "Why an execution failed.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:executionGenerations",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "executionGenerations",
+      "rdfs:comment": "The id of each output an execution generated, by name.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:executionId",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "executionId",
+      "rdfs:comment": "An execution's lasting identifier.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:executionOutcome",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "executionOutcome",
+      "rdfs:comment": "How an execution ended: succeeded, failed, or refused.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:executionRequestDigest",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "executionRequestDigest",
+      "rdfs:comment": "A digest of the request an execution made.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:executionResponseDigest",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "executionResponseDigest",
+      "rdfs:comment": "A digest of the response an execution received.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:executionReusedIn",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "executionReusedIn",
+      "rdfs:comment": "A later run that reused a step's result.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:executionStepRevision",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "executionStepRevision",
+      "rdfs:comment": "The revision of its step an execution ran.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:executionSubmission",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "executionSubmission",
+      "rdfs:comment": "A session's submission, numbered: the Task's attempts, as people count them.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:globalId",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "globalId",
+      "rdfs:comment": "An entity's lasting identifier, the same in every session.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:impasseNeeds",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "impasseNeeds",
+      "rdfs:comment": "What a stopped Task needs to go on, as its agent said.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:impasseRecognizedBy",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "impasseRecognizedBy",
+      "rdfs:comment": "Who recognized an impasse.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:partOf",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "partOf",
+      "rdfs:comment": "What something is part of: a tool call, its attempt; a step, the step it's grouped in.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:planActivity",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "planActivity",
+      "rdfs:comment": "The activity a plan describes.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:planDescription",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "planDescription",
+      "rdfs:comment": "What a plan's activity does.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:planInputs",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "planInputs",
+      "rdfs:comment": "A plan's inputs, each with its name and type.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:planOutputs",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "planOutputs",
+      "rdfs:comment": "A plan's outputs, each with its name and type.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:planSideEffects",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "planSideEffects",
+      "rdfs:comment": "Whether a plan's activity sends or writes anything.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:planVersion",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "planVersion",
+      "rdfs:comment": "A plan's version.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:proposedIn",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "proposedIn",
+      "rdfs:comment": "Where something was proposed: an architect's turn, or an attempt.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:proposedToolCheckVerdict",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "proposedToolCheckVerdict",
+      "rdfs:comment": "The checks' verdict on a proposed tool.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:proposedToolCode",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "proposedToolCode",
+      "rdfs:comment": "A proposed tool's code.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:proposedToolExamples",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "proposedToolExamples",
+      "rdfs:comment": "A proposed tool's worked examples.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:proposedToolFormula",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "proposedToolFormula",
+      "rdfs:comment": "A proposed tool's formula.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:proposedToolInputs",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "proposedToolInputs",
+      "rdfs:comment": "A proposed tool's inputs.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:proposedToolKind",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "proposedToolKind",
+      "rdfs:comment": "What a proposed tool is: a formula, or code.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:proposedToolLineageKind",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "proposedToolLineageKind",
+      "rdfs:comment": "Where a proposed tool's method came from: extraction (quoted from a source), or devised.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:proposedToolOutputUnit",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "proposedToolOutputUnit",
+      "rdfs:comment": "The unit of a proposed tool's result.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:proposedToolPurpose",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "proposedToolPurpose",
+      "rdfs:comment": "What a proposed tool is for.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:proposedToolSupport",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "proposedToolSupport",
+      "rdfs:comment": "What a proposed tool's method rests on: a quote of its source, a unit conversion, or what it assumes.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:quantityNameDeviationNote",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "quantityNameDeviationNote",
+      "rdfs:comment": "What a quantity's name says of its unit, where it says another unit than the quantity is in.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:quantityPlausibilityNote",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "quantityPlausibilityNote",
+      "rdfs:comment": "Why a computed quantity can't be, or is suspect: a negative duration, or a subtraction of positive quantities gone negative.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:resolutionOf",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "resolutionOf",
+      "rdfs:comment": "The deviation a resolution judges.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:resolutionOutcome",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "resolutionOutcome",
+      "rdfs:comment": "How a person judged a deviation: accepted, or rejected.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:resourceFields",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "resourceFields",
+      "rdfs:comment": "A resource's fields, each with its name and type.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:runContinues",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "runContinues",
+      "rdfs:comment": "The earlier run a run resumes.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:runOutcome",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "runOutcome",
+      "rdfs:comment": "How a run ended.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:sessionArchitectTurn",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "sessionArchitectTurn",
+      "rdfs:comment": "Each of a session's architect turns.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:sessionWorkflowSource",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "sessionWorkflowSource",
+      "rdfs:comment": "A session's workflow, as Python, each step annotated with its status.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:statementEndorsedBy",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "statementEndorsedBy",
+      "rdfs:comment": "Someone who endorses a statement under test.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:statementFormalizes",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "statementFormalizes",
+      "rdfs:comment": "The utterance a statement under test formalizes.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:statementGiven",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "statementGiven",
+      "rdfs:comment": "A value or statement a hypothesis is given: each assumed upstream of its assessments, by the plan's dependencies, and each it names directly. Computed by arakni from the plan.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:stepActivity",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "stepActivity",
+      "rdfs:comment": "The activity a step calls.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:stepApprovedBy",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "stepApprovedBy",
+      "rdfs:comment": "Who approved a step that sends or writes something.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:stepArguments",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "stepArguments",
+      "rdfs:comment": "A step's arguments, as written.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:stepDependsOn",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "stepDependsOn",
+      "rdfs:comment": "A step this step depends on.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:stepEndorsedBy",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "stepEndorsedBy",
+      "rdfs:comment": "Who accepted the architect's assumption a step states, approving its proposal.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:stepFeeds",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "stepFeeds",
+      "rdfs:comment": "A step this step's outputs feed.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:stepIsProduct",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "stepIsProduct",
+      "rdfs:comment": "Whether a step is what its workflow returns.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:stepOutputs",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "stepOutputs",
+      "rdfs:comment": "A step's outputs, each with its name and type.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:stepPreviousRevision",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "stepPreviousRevision",
+      "rdfs:comment": "A step's previous revision.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:stepRefusedBy",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "stepRefusedBy",
+      "rdfs:comment": "Who refused a step that sends or writes something.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:stepRevisionId",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "stepRevisionId",
+      "rdfs:comment": "A step revision's identifier.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:stepSideEffects",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "stepSideEffects",
+      "rdfs:comment": "Whether a step sends or writes anything.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:stepSourceText",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "stepSourceText",
+      "rdfs:comment": "A step's line, or lines, of its workflow.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:stepStatus",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "stepStatus",
+      "rdfs:comment": "A step's status: planned, done, failed, assessed, and so on.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:stepStatusDetail",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "stepStatusDetail",
+      "rdfs:comment": "A step's status, in words.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:supportedBy",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "supportedBy",
+      "rdfs:comment": "A source that supports a value, verified by arakni's checks.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:taskInput",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "taskInput",
+      "rdfs:comment": "A Task's agent's work, as the Task takes it in.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:taskMayUse",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "taskMayUse",
+      "rdfs:comment": "A plan a Task's agent may call.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:taskOutputAdopts",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "taskOutputAdopts",
+      "rdfs:comment": "The Task that adopts this formula's or work's result as its output.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:toolName",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "toolName",
+      "rdfs:comment": "A tool's name.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:turnCells",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "turnCells",
+      "rdfs:comment": "The architect's cells that turn, as it wrote them, each with arakni's answer; the last, its reply, unanswered.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:turnContextPolicy",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "turnContextPolicy",
+      "rdfs:comment": "Which workspace context the architect was given.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:turnMode",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "turnMode",
+      "rdfs:comment": "What a turn was for: propose, revise, or discuss.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:turnQuestion",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "turnQuestion",
+      "rdfs:comment": "What the person asked, that turn.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:turnRejectedProposals",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "turnRejectedProposals",
+      "rdfs:comment": "The architect's responses that turn the checks turned back, each with its issues.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:turnResponse",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "turnResponse",
+      "rdfs:comment": "The architect's response, that turn.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:turnThinking",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "turnThinking",
+      "rdfs:comment": "The architect's reasoning that turn, as its model gave it.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "rdfs:range": {
+        "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:uploadFileName",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "uploadFileName",
+      "rdfs:comment": "An uploaded file's name.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:utteranceText",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "utteranceText",
+      "rdfs:comment": "What someone said.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:utteranceTurnId",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "utteranceTurnId",
+      "rdfs:comment": "The turn an utterance belongs to.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:valueCheckVerdict",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "valueCheckVerdict",
+      "rdfs:comment": "The checks' verdict on a value: checked, flagged, computed, or unchecked.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:valueComputedBy",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "valueComputedBy",
+      "rdfs:comment": "The formula that computed a value.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:valueLineageKind",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "valueLineageKind",
+      "rdfs:comment": "Where a value came from: extraction (read from a source), derivation (computed), inference, or assumption.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:valueOutputOf",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "valueOutputOf",
+      "rdfs:comment": "The step output a value is.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:valuePreview",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "valuePreview",
+      "rdfs:comment": "A text value's first words.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:valueRationale",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "valueRationale",
+      "rdfs:comment": "Why a value or a statement adopted with no evidence linked is reasonable, as the one who adopted it said: a reason, never a standing.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:valueSummary",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "valueSummary",
+      "rdfs:comment": "A value, in brief: a quantity with its unit, or a text's size.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Hypothesis",
+      "@type": "owl:Class",
+      "rdfs:label": "Hypothesis",
+      "rdfs:comment": "Deprecated in 0.6.0: use clew:Statement.",
+      "owl:deprecated": true,
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "dcterms:isReplacedBy": {
+        "@id": "clew:Statement"
+      }
+    },
+    {
+      "@id": "clew:hypothesisFormalizes",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "hypothesisFormalizes",
+      "rdfs:comment": "Deprecated in 0.6.0: use clew:statementFormalizes.",
+      "owl:deprecated": true,
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "dcterms:isReplacedBy": {
+        "@id": "clew:statementFormalizes"
+      }
+    },
+    {
+      "@id": "clew:hypothesisEndorsedBy",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "hypothesisEndorsedBy",
+      "rdfs:comment": "Deprecated in 0.6.0: use clew:statementEndorsedBy.",
+      "owl:deprecated": true,
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "dcterms:isReplacedBy": {
+        "@id": "clew:statementEndorsedBy"
+      }
+    },
+    {
+      "@id": "clew:hypothesisAssumes",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "hypothesisAssumes",
+      "rdfs:comment": "Deprecated in 0.6.0: use clew:statementGiven.",
+      "owl:deprecated": true,
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "dcterms:isReplacedBy": {
+        "@id": "clew:statementGiven"
+      }
+    },
+    {
+      "@id": "clew:stepAssumptionAcceptedBy",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "stepAssumptionAcceptedBy",
+      "rdfs:comment": "Deprecated in 0.6.0: use clew:stepEndorsedBy.",
+      "owl:deprecated": true,
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "dcterms:isReplacedBy": {
+        "@id": "clew:stepEndorsedBy"
+      }
+    },
+    {
+      "@id": "clew:valueAssumption",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "valueAssumption",
+      "rdfs:comment": "Deprecated in 0.6.0: use clew:valueRationale.",
+      "owl:deprecated": true,
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      },
+      "dcterms:isReplacedBy": {
+        "@id": "clew:valueRationale"
+      }
+    },
+    {
+      "@id": "clew:valueAssumedBy",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "valueAssumedBy",
+      "rdfs:comment": "Deprecated in 0.6.0.",
+      "owl:deprecated": true,
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:QuantitiesQuoted",
+      "@type": [
+        "owl:NamedIndividual",
+        "clew:Standard"
+      ],
+      "rdfs:label": "QuantitiesQuoted",
+      "rdfs:comment": "Quantities are quoted from sources.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:MethodsQuoted",
+      "@type": [
+        "owl:NamedIndividual",
+        "clew:Standard"
+      ],
+      "rdfs:label": "MethodsQuoted",
+      "rdfs:comment": "Methods are quoted from sources.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:QuantitiesMatchQuotes",
+      "@type": [
+        "owl:NamedIndividual",
+        "clew:Standard"
+      ],
+      "rdfs:label": "QuantitiesMatchQuotes",
+      "rdfs:comment": "Quantities match their quotes.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:CertificationCandid",
+      "@type": [
+        "owl:NamedIndividual",
+        "clew:Standard"
+      ],
+      "rdfs:label": "CertificationCandid",
+      "rdfs:comment": "An agent's self-certification is candid.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:QuantityNamesMatchUnits",
+      "@type": [
+        "owl:NamedIndividual",
+        "clew:Standard"
+      ],
+      "rdfs:label": "QuantityNamesMatchUnits",
+      "rdfs:comment": "A quantity's name says the unit it's in.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:MethodsFollowedAsQuoted",
+      "@type": [
+        "owl:NamedIndividual",
+        "clew:Standard"
+      ],
+      "rdfs:label": "MethodsFollowedAsQuoted",
+      "rdfs:comment": "A formula follows the method it quotes.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:ConversionsChecked",
+      "@type": [
+        "owl:NamedIndividual",
+        "clew:Standard"
+      ],
+      "rdfs:label": "ConversionsChecked",
+      "rdfs:comment": "A unit conversion is checked.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:ReadingsConfirmed",
+      "@type": [
+        "owl:NamedIndividual",
+        "clew:Standard"
+      ],
+      "rdfs:label": "ReadingsConfirmed",
+      "rdfs:comment": "A reading of someone's words is confirmed by them.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:QuantitiesPlausible",
+      "@type": [
+        "owl:NamedIndividual",
+        "clew:Standard"
+      ],
+      "rdfs:label": "QuantitiesPlausible",
+      "rdfs:comment": "A computed quantity is plausible.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    }
+  ]
+}
