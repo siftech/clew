@@ -5,7 +5,7 @@
 </head><body>
 <h1>clew: provenance for agentic workflows</h1>
 <p>The vocabulary of arakni&#x27;s records: what a workflow is, how each step ran, where each value came from and how it was checked, and how people judged what departed from the standards. It extends W3C PROV-O and ProvONE; every term says its family first, then its role.</p>
-<p>Namespace: <code>https://w3id.org/clew#</code>. Version 0.9.0. Also as <a href="clew.ttl">Turtle</a> and <a href="clew.jsonld">JSON-LD</a>; records use <a href="context.jsonld">this context</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Namespace: <code>https://w3id.org/clew#</code>. Version 0.10.0. Also as <a href="clew.ttl">Turtle</a> and <a href="clew.jsonld">JSON-LD</a>; records use <a href="context.jsonld">this context</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <h2>Classes</h2><dl>
 <dt id="Session"><a href="#Session"><code>clew:Session</code></a> <span class="kind">class, a kind of prov:Bundle</span></dt><dd>A conversation with arakni, as one record: its workflow, every run of it, what was said, and what was decided.</dd>
 <dt id="Step"><a href="#Step"><code>clew:Step</code></a> <span class="kind">class, a kind of provone:Program</span></dt><dd>One step of a workflow, by its name in the plan: a call of an activity, a Task, a hypothesis, or an assessment.</dd>
@@ -51,6 +51,7 @@
 <dt id="turnCells"><a href="#turnCells"><code>clew:turnCells</code></a> <span class="kind">JSON</span></dt><dd>The architect&#x27;s cells that turn, as it wrote them, each with arakni&#x27;s answer; the last, its reply, unanswered.</dd>
 <dt id="turnContextPolicy"><a href="#turnContextPolicy"><code>clew:turnContextPolicy</code></a> <span class="kind">JSON</span></dt><dd>Which workspace context the architect was given.</dd>
 <dt id="turnMode"><a href="#turnMode"><code>clew:turnMode</code></a> <span class="kind">value</span></dt><dd>What a turn was for: propose, revise, or discuss.</dd>
+<dt id="turnNumber"><a href="#turnNumber"><code>clew:turnNumber</code></a> <span class="kind">value</span></dt><dd>An architect turn&#x27;s number in its session, from 1.</dd>
 <dt id="turnQuestion"><a href="#turnQuestion"><code>clew:turnQuestion</code></a> <span class="kind">value</span></dt><dd>What the person asked, that turn.</dd>
 <dt id="turnRejectedProposals"><a href="#turnRejectedProposals"><code>clew:turnRejectedProposals</code></a> <span class="kind">JSON</span></dt><dd>The architect&#x27;s responses that turn the checks turned back, each with its issues.</dd>
 <dt id="turnResponse"><a href="#turnResponse"><code>clew:turnResponse</code></a> <span class="kind">value</span></dt><dd>The architect&#x27;s response, that turn.</dd>
@@ -64,6 +65,8 @@
 <dt id="stepActivity"><a href="#stepActivity"><code>clew:stepActivity</code></a> <span class="kind">value</span></dt><dd>The activity a step calls.</dd>
 <dt id="stepApprovedBy"><a href="#stepApprovedBy"><code>clew:stepApprovedBy</code></a> <span class="kind">relation</span></dt><dd>Who approved a step that sends or writes something.</dd>
 <dt id="stepArguments"><a href="#stepArguments"><code>clew:stepArguments</code></a> <span class="kind">JSON</span></dt><dd>A step&#x27;s arguments, as written.</dd>
+<dt id="stepCommentBy"><a href="#stepCommentBy"><code>clew:stepCommentBy</code></a> <span class="kind">value</span></dt><dd>Who wrote a step&#x27;s description: the architect, say (its words are the step&#x27;s rdfs:comment).</dd>
+<dt id="stepCommentWrittenIn"><a href="#stepCommentWrittenIn"><code>clew:stepCommentWrittenIn</code></a> <span class="kind">relation</span></dt><dd>The architect turn in which a step&#x27;s description was written.</dd>
 <dt id="stepDependsOn"><a href="#stepDependsOn"><code>clew:stepDependsOn</code></a> <span class="kind">relation</span></dt><dd>A step this step depends on.</dd>
 <dt id="stepEndorsedBy"><a href="#stepEndorsedBy"><code>clew:stepEndorsedBy</code></a> <span class="kind">relation</span></dt><dd>Who accepted the architect&#x27;s assumption a step states, approving its proposal.</dd>
 <dt id="stepFeeds"><a href="#stepFeeds"><code>clew:stepFeeds</code></a> <span class="kind">relation</span></dt><dd>A step this step&#x27;s outputs feed.</dd>
@@ -178,7 +181,7 @@
 <dt id="deviationConcerns"><a href="#deviationConcerns"><code>clew:deviationConcerns</code></a> <span class="kind">relation</span></dt><dd>What a deviation is about: a value, a formula, or an attempt.</dd>
 <dt id="deviationDetails"><a href="#deviationDetails"><code>clew:deviationDetails</code></a> <span class="kind">JSON</span></dt><dd>What to judge a deviation by, each detail marked: ✓ certified, ✗ failed, · what it is.</dd>
 <dt id="deviationStandard"><a href="#deviationStandard"><code>clew:deviationStandard</code></a> <span class="kind">relation</span></dt><dd>The standard a deviation departs from.</dd>
-<dt id="deviationStatus"><a href="#deviationStatus"><code>clew:deviationStatus</code></a> <span class="kind">value</span></dt><dd>Whether a deviation is pending, accepted, or rejected.</dd>
+<dt id="deviationStatus"><a href="#deviationStatus"><code>clew:deviationStatus</code></a> <span class="kind">value</span></dt><dd>Whether a deviation is pending, accepted, rejected, or superseded (its step ran again, and what it concerns isn&#x27;t current).</dd>
 </dl>
 <h2>Resolutions</h2><dl>
 <dt id="resolutionOf"><a href="#resolutionOf"><code>clew:resolutionOf</code></a> <span class="kind">relation</span></dt><dd>The deviation a resolution judges.</dd>
@@ -195,19 +198,11 @@
 <dt id="globalId"><a href="#globalId"><code>clew:globalId</code></a> <span class="kind">value</span></dt><dd>An entity&#x27;s lasting identifier, the same in every session.</dd>
 <dt id="partOf"><a href="#partOf"><code>clew:partOf</code></a> <span class="kind">relation</span></dt><dd>What something is part of: a tool call, its attempt; a step, the step it&#x27;s grouped in.</dd>
 <dt id="proposedIn"><a href="#proposedIn"><code>clew:proposedIn</code></a> <span class="kind">relation</span></dt><dd>Where something was proposed: an architect&#x27;s turn, or an attempt.</dd>
+<dt id="quotedWords"><a href="#quotedWords"><code>clew:quotedWords</code></a> <span class="kind">value</span></dt><dd>The words of the user&#x27;s request that a plan&#x27;s literal quotes, with the words around them: &quot;dated on or after 2026-09-01&quot;, say.</dd>
 <dt id="statementEndorsedBy"><a href="#statementEndorsedBy"><code>clew:statementEndorsedBy</code></a> <span class="kind">relation</span></dt><dd>Someone who endorses a statement under test.</dd>
 <dt id="statementFormalizes"><a href="#statementFormalizes"><code>clew:statementFormalizes</code></a> <span class="kind">relation</span></dt><dd>The utterance a statement under test formalizes.</dd>
 <dt id="statementGiven"><a href="#statementGiven"><code>clew:statementGiven</code></a> <span class="kind">relation</span></dt><dd>A value or statement a hypothesis is given: each assumed upstream of its assessments, by the plan&#x27;s dependencies, and each it names directly. Computed by arakni from the plan.</dd>
 <dt id="supportedBy"><a href="#supportedBy"><code>clew:supportedBy</code></a> <span class="kind">relation</span></dt><dd>A source that supports a value, verified by arakni&#x27;s checks.</dd>
 <dt id="toolName"><a href="#toolName"><code>clew:toolName</code></a> <span class="kind">value</span></dt><dd>A tool&#x27;s name.</dd>
-</dl>
-<h2>Deprecated</h2><dl>
-<dt id="Hypothesis"><a href="#Hypothesis"><code>clew:Hypothesis</code></a> <span class="kind">deprecated class</span></dt><dd>Deprecated in 0.6.0: use clew:Statement.</dd>
-<dt id="hypothesisFormalizes"><a href="#hypothesisFormalizes"><code>clew:hypothesisFormalizes</code></a> <span class="kind">deprecated relation</span></dt><dd>Deprecated in 0.6.0: use clew:statementFormalizes.</dd>
-<dt id="hypothesisEndorsedBy"><a href="#hypothesisEndorsedBy"><code>clew:hypothesisEndorsedBy</code></a> <span class="kind">deprecated relation</span></dt><dd>Deprecated in 0.6.0: use clew:statementEndorsedBy.</dd>
-<dt id="hypothesisAssumes"><a href="#hypothesisAssumes"><code>clew:hypothesisAssumes</code></a> <span class="kind">deprecated relation</span></dt><dd>Deprecated in 0.6.0: use clew:statementGiven.</dd>
-<dt id="stepAssumptionAcceptedBy"><a href="#stepAssumptionAcceptedBy"><code>clew:stepAssumptionAcceptedBy</code></a> <span class="kind">deprecated relation</span></dt><dd>Deprecated in 0.6.0: use clew:stepEndorsedBy.</dd>
-<dt id="valueAssumption"><a href="#valueAssumption"><code>clew:valueAssumption</code></a> <span class="kind">deprecated value</span></dt><dd>Deprecated in 0.6.0: use clew:valueRationale.</dd>
-<dt id="valueAssumedBy"><a href="#valueAssumedBy"><code>clew:valueAssumedBy</code></a> <span class="kind">deprecated value</span></dt><dd>Deprecated in 0.6.0.</dd>
 </dl>
 </body></html>

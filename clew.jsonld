@@ -15,7 +15,7 @@
       "@type": "owl:Ontology",
       "dcterms:title": "clew: provenance for agentic workflows",
       "dcterms:description": "The vocabulary of arakni's records: what a workflow is, how each step ran, where each value came from and how it was checked, and how people judged what departed from the standards. It extends W3C PROV-O and ProvONE; every term says its family first, then its role.",
-      "owl:versionInfo": "0.9.0",
+      "owl:versionInfo": "0.10.0",
       "dcterms:creator": "SIFT",
       "dcterms:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
@@ -684,7 +684,7 @@
       "@id": "clew:deviationStatus",
       "@type": "owl:DatatypeProperty",
       "rdfs:label": "deviationStatus",
-      "rdfs:comment": "Whether a deviation is pending, accepted, or rejected.",
+      "rdfs:comment": "Whether a deviation is pending, accepted, rejected, or superseded (its step ran again, and what it concerns isn't current).",
       "rdfs:isDefinedBy": {
         "@id": "https://w3id.org/clew"
       }
@@ -1041,6 +1041,15 @@
       }
     },
     {
+      "@id": "clew:quotedWords",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "quotedWords",
+      "rdfs:comment": "The words of the user's request that a plan's literal quotes, with the words around them: \"dated on or after 2026-09-01\", say.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
       "@id": "clew:resolutionOf",
       "@type": "owl:ObjectProperty",
       "rdfs:label": "resolutionOf",
@@ -1161,6 +1170,24 @@
       },
       "rdfs:range": {
         "@id": "rdf:JSON"
+      }
+    },
+    {
+      "@id": "clew:stepCommentBy",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "stepCommentBy",
+      "rdfs:comment": "Who wrote a step's description: the architect, say (its words are the step's rdfs:comment).",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:stepCommentWrittenIn",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "stepCommentWrittenIn",
+      "rdfs:comment": "The architect turn in which a step's description was written.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
       }
     },
     {
@@ -1353,6 +1380,15 @@
       }
     },
     {
+      "@id": "clew:turnNumber",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "turnNumber",
+      "rdfs:comment": "An architect turn's number in its session, from 1.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
       "@id": "clew:turnQuestion",
       "@type": "owl:DatatypeProperty",
       "rdfs:label": "turnQuestion",
@@ -1480,94 +1516,6 @@
       "@type": "owl:DatatypeProperty",
       "rdfs:label": "valueSummary",
       "rdfs:comment": "A value, in brief: a quantity with its unit, or a text's size.",
-      "rdfs:isDefinedBy": {
-        "@id": "https://w3id.org/clew"
-      }
-    },
-    {
-      "@id": "clew:Hypothesis",
-      "@type": "owl:Class",
-      "rdfs:label": "Hypothesis",
-      "rdfs:comment": "Deprecated in 0.6.0: use clew:Statement.",
-      "owl:deprecated": true,
-      "rdfs:isDefinedBy": {
-        "@id": "https://w3id.org/clew"
-      },
-      "dcterms:isReplacedBy": {
-        "@id": "clew:Statement"
-      }
-    },
-    {
-      "@id": "clew:hypothesisFormalizes",
-      "@type": "owl:ObjectProperty",
-      "rdfs:label": "hypothesisFormalizes",
-      "rdfs:comment": "Deprecated in 0.6.0: use clew:statementFormalizes.",
-      "owl:deprecated": true,
-      "rdfs:isDefinedBy": {
-        "@id": "https://w3id.org/clew"
-      },
-      "dcterms:isReplacedBy": {
-        "@id": "clew:statementFormalizes"
-      }
-    },
-    {
-      "@id": "clew:hypothesisEndorsedBy",
-      "@type": "owl:ObjectProperty",
-      "rdfs:label": "hypothesisEndorsedBy",
-      "rdfs:comment": "Deprecated in 0.6.0: use clew:statementEndorsedBy.",
-      "owl:deprecated": true,
-      "rdfs:isDefinedBy": {
-        "@id": "https://w3id.org/clew"
-      },
-      "dcterms:isReplacedBy": {
-        "@id": "clew:statementEndorsedBy"
-      }
-    },
-    {
-      "@id": "clew:hypothesisAssumes",
-      "@type": "owl:ObjectProperty",
-      "rdfs:label": "hypothesisAssumes",
-      "rdfs:comment": "Deprecated in 0.6.0: use clew:statementGiven.",
-      "owl:deprecated": true,
-      "rdfs:isDefinedBy": {
-        "@id": "https://w3id.org/clew"
-      },
-      "dcterms:isReplacedBy": {
-        "@id": "clew:statementGiven"
-      }
-    },
-    {
-      "@id": "clew:stepAssumptionAcceptedBy",
-      "@type": "owl:ObjectProperty",
-      "rdfs:label": "stepAssumptionAcceptedBy",
-      "rdfs:comment": "Deprecated in 0.6.0: use clew:stepEndorsedBy.",
-      "owl:deprecated": true,
-      "rdfs:isDefinedBy": {
-        "@id": "https://w3id.org/clew"
-      },
-      "dcterms:isReplacedBy": {
-        "@id": "clew:stepEndorsedBy"
-      }
-    },
-    {
-      "@id": "clew:valueAssumption",
-      "@type": "owl:DatatypeProperty",
-      "rdfs:label": "valueAssumption",
-      "rdfs:comment": "Deprecated in 0.6.0: use clew:valueRationale.",
-      "owl:deprecated": true,
-      "rdfs:isDefinedBy": {
-        "@id": "https://w3id.org/clew"
-      },
-      "dcterms:isReplacedBy": {
-        "@id": "clew:valueRationale"
-      }
-    },
-    {
-      "@id": "clew:valueAssumedBy",
-      "@type": "owl:DatatypeProperty",
-      "rdfs:label": "valueAssumedBy",
-      "rdfs:comment": "Deprecated in 0.6.0.",
-      "owl:deprecated": true,
       "rdfs:isDefinedBy": {
         "@id": "https://w3id.org/clew"
       }

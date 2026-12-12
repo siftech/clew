@@ -87,6 +87,8 @@
       "@id": "clew:proposedIn",
       "@type": "@id"
     },
+    "turnNumber": "clew:turnNumber",
+    "quotedWords": "clew:quotedWords",
     "quantityNameDeviationNote": "clew:quantityNameDeviationNote",
     "toolName": "clew:toolName",
     "callName": "clew:callName",
@@ -131,6 +133,11 @@
     "stepStatus": "clew:stepStatus",
     "stepStatusDetail": "clew:stepStatusDetail",
     "stepSourceText": "clew:stepSourceText",
+    "stepCommentBy": "clew:stepCommentBy",
+    "stepCommentWrittenIn": {
+      "@id": "clew:stepCommentWrittenIn",
+      "@type": "@id"
+    },
     "stepActivity": "clew:stepActivity",
     "stepIsProduct": "clew:stepIsProduct",
     "stepArguments": {
