@@ -5,7 +5,7 @@
 </head><body>
 <h1>clew: provenance for agentic workflows</h1>
 <p>The vocabulary of arakni&#x27;s records: what a workflow is, how each step ran, where each value came from and how it was checked, and how people judged what departed from the standards. It extends W3C PROV-O and ProvONE; every term says its family first, then its role.</p>
-<p>Namespace: <code>https://w3id.org/clew#</code>. Version 0.10.0. Also as <a href="clew.ttl">Turtle</a> and <a href="clew.jsonld">JSON-LD</a>; records use <a href="context.jsonld">this context</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Namespace: <code>https://w3id.org/clew#</code>. Version 0.10.1. Also as <a href="clew.ttl">Turtle</a> and <a href="clew.jsonld">JSON-LD</a>; records use <a href="context.jsonld">this context</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <h2>Classes</h2><dl>
 <dt id="Session"><a href="#Session"><code>clew:Session</code></a> <span class="kind">class, a kind of prov:Bundle</span></dt><dd>A conversation with arakni, as one record: its workflow, every run of it, what was said, and what was decided.</dd>
 <dt id="Step"><a href="#Step"><code>clew:Step</code></a> <span class="kind">class, a kind of provone:Program</span></dt><dd>One step of a workflow, by its name in the plan: a call of an activity, a Task, a hypothesis, or an assessment.</dd>
@@ -201,7 +201,7 @@
 <dt id="quotedWords"><a href="#quotedWords"><code>clew:quotedWords</code></a> <span class="kind">value</span></dt><dd>The words of the user&#x27;s request that a plan&#x27;s literal quotes, with the words around them: &quot;dated on or after 2026-09-01&quot;, say.</dd>
 <dt id="statementEndorsedBy"><a href="#statementEndorsedBy"><code>clew:statementEndorsedBy</code></a> <span class="kind">relation</span></dt><dd>Someone who endorses a statement under test.</dd>
 <dt id="statementFormalizes"><a href="#statementFormalizes"><code>clew:statementFormalizes</code></a> <span class="kind">relation</span></dt><dd>The utterance a statement under test formalizes.</dd>
-<dt id="statementGiven"><a href="#statementGiven"><code>clew:statementGiven</code></a> <span class="kind">relation</span></dt><dd>A value or statement a hypothesis is given: each assumed upstream of its assessments, by the plan&#x27;s dependencies, and each it names directly. Computed by arakni from the plan.</dd>
+<dt id="statementGiven"><a href="#statementGiven"><code>clew:statementGiven</code></a> <span class="kind">relation</span></dt><dd>A value or statement a hypothesis is given: each assumed upstream of its assessments, by the plan&#x27;s dependencies. Computed by arakni from the plan.</dd>
 <dt id="supportedBy"><a href="#supportedBy"><code>clew:supportedBy</code></a> <span class="kind">relation</span></dt><dd>A source that supports a value, verified by arakni&#x27;s checks.</dd>
 <dt id="toolName"><a href="#toolName"><code>clew:toolName</code></a> <span class="kind">value</span></dt><dd>A tool&#x27;s name.</dd>
 </dl>

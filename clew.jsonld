@@ -15,7 +15,7 @@
       "@type": "owl:Ontology",
       "dcterms:title": "clew: provenance for agentic workflows",
       "dcterms:description": "The vocabulary of arakni's records: what a workflow is, how each step ran, where each value came from and how it was checked, and how people judged what departed from the standards. It extends W3C PROV-O and ProvONE; every term says its family first, then its role.",
-      "owl:versionInfo": "0.10.0",
+      "owl:versionInfo": "0.10.1",
       "dcterms:creator": "SIFT",
       "dcterms:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
@@ -1137,7 +1137,7 @@
       "@id": "clew:statementGiven",
       "@type": "owl:ObjectProperty",
       "rdfs:label": "statementGiven",
-      "rdfs:comment": "A value or statement a hypothesis is given: each assumed upstream of its assessments, by the plan's dependencies, and each it names directly. Computed by arakni from the plan.",
+      "rdfs:comment": "A value or statement a hypothesis is given: each assumed upstream of its assessments, by the plan's dependencies. Computed by arakni from the plan.",
       "rdfs:isDefinedBy": {
         "@id": "https://w3id.org/clew"
       }
