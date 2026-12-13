@@ -39,7 +39,7 @@ clew:Task
 clew:Assessment
     a owl:Class ;
     rdfs:label "Assessment" ;
-    rdfs:comment "One argument for or against a hypothesis: a condition over step outputs, values, and other claims' standings, which decides it (supporting or refuting it), makes it more or less likely, or leaves it undetermined." ;
+    rdfs:comment "A condition that bears on a hypothesis, one of the `add_` lines on it: over step outputs, values, and other statements' standings, it decides the hypothesis (supporting or refuting it), makes it more or less likely, or leaves it undetermined." ;
     rdfs:subClassOf clew:Step ;
     rdfs:isDefinedBy <https://w3id.org/clew> .
 
@@ -151,7 +151,7 @@ clew:Impasse
 clew:Appraisal
     a owl:Class ;
     rdfs:label "Appraisal" ;
-    rdfs:comment "A judgment of a source, a tool, or a claim: a confidence, and what it rests on." ;
+    rdfs:comment "A judgment of a source, a tool, or a statement: a confidence, and what it rests on." ;
     rdfs:subClassOf prov:Entity ;
     rdfs:isDefinedBy <https://w3id.org/clew> .
 
@@ -258,7 +258,7 @@ clew:appraisalInformationCredibility
 clew:appraisalOf
     a owl:ObjectProperty ;
     rdfs:label "appraisalOf" ;
-    rdfs:comment "What an appraisal judges: a source, a tool, or a claim." ;
+    rdfs:comment "What an appraisal judges: a source, a tool, or a statement." ;
     rdfs:isDefinedBy <https://w3id.org/clew> .
 
 clew:appraisalReviewBy
@@ -294,7 +294,7 @@ clew:assessmentCondition
 clew:assessmentConditionLinks
     a owl:DatatypeProperty ;
     rdfs:label "assessmentConditionLinks" ;
-    rdfs:comment "Each term of an assessment's condition: its value (a claim's, its standing), how it bore (supports, refutes, indicates, contraindicates, or neutral), and how strongly (decisive, leaning, strong, moderate, weak, unstated, or none)." ;
+    rdfs:comment "Each term of an assessment's condition: its value (a statement's, its standing), how it bore (supports, refutes, indicates, contraindicates, or neutral), and how strongly (decisive, leaning, strong, moderate, weak, unstated, or none)." ;
     rdfs:isDefinedBy <https://w3id.org/clew> ;
     rdfs:range rdf:JSON .
 
@@ -313,7 +313,7 @@ clew:assessmentMargin
 clew:assessmentMethod
     a owl:DatatypeProperty ;
     rdfs:label "assessmentMethod" ;
-    rdfs:comment "The argument an assessment adds to its hypothesis, written as add_<method>: determination (its condition decides it either way), sufficiency (supports it when its condition holds), necessity (refutes it when its condition fails), rebuttal (refutes it when its condition holds), evidence or counterevidence (makes it more or less likely when its condition holds)." ;
+    rdfs:comment "How an assessment bears on its hypothesis, written as add_<method>: determination (its condition decides it either way), sufficiency (supports it when its condition holds), necessity (refutes it when its condition fails), rebuttal (refutes it when its condition holds), evidence or counterevidence (makes it more or less likely when its condition holds)." ;
     rdfs:isDefinedBy <https://w3id.org/clew> .
 
 clew:assessmentStrength
@@ -321,6 +321,13 @@ clew:assessmentStrength
     rdfs:label "assessmentStrength" ;
     rdfs:comment "Evidence's strength, as stated: weak, moderate, strong, or unstated (read as moderate)." ;
     rdfs:isDefinedBy <https://w3id.org/clew> .
+
+clew:assessmentWarrant
+    a owl:DatatypeProperty ;
+    rdfs:label "assessmentWarrant" ;
+    rdfs:comment "Why an assessment's condition bears on its hypothesis, as justified: the words of a source that state the rule, with the source, or a reason (Toulmin's warrant and its backing)." ;
+    rdfs:isDefinedBy <https://w3id.org/clew> ;
+    rdfs:range rdf:JSON .
 
 clew:callName
     a owl:DatatypeProperty ;

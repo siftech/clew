@@ -257,6 +257,10 @@
       "@id": "clew:assessmentConditionLinks",
       "@type": "@json"
     },
+    "assessmentWarrant": {
+      "@id": "clew:assessmentWarrant",
+      "@type": "@json"
+    },
     "appraisalOf": {
       "@id": "clew:appraisalOf",
       "@type": "@id"
