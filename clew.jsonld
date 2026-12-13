@@ -15,7 +15,7 @@
       "@type": "owl:Ontology",
       "dcterms:title": "clew: provenance for agentic workflows",
       "dcterms:description": "The vocabulary of arakni's records: what a workflow is, how each step ran, where each value came from and how it was checked, and how people judged what departed from the standards. It extends W3C PROV-O and ProvONE; every term says its family first, then its role.",
-      "owl:versionInfo": "0.10.1",
+      "owl:versionInfo": "0.10.2",
       "dcterms:creator": "SIFT",
       "dcterms:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
@@ -67,7 +67,7 @@
       "@id": "clew:Assessment",
       "@type": "owl:Class",
       "rdfs:label": "Assessment",
-      "rdfs:comment": "A condition over step outputs that bears on a hypothesis: supporting it, refuting it, or leaving it undetermined.",
+      "rdfs:comment": "A condition over step outputs, values, and other claims' standings that bears on a hypothesis: supporting it, refuting it, or leaving it undetermined.",
       "rdfs:subClassOf": [
         {
           "@id": "clew:Step"
@@ -543,7 +543,7 @@
       "@id": "clew:assessmentEvidenceLinks",
       "@type": "owl:DatatypeProperty",
       "rdfs:label": "assessmentEvidenceLinks",
-      "rdfs:comment": "Each piece of evidence an assessment weighed: how it bears, and how strongly.",
+      "rdfs:comment": "Each piece of evidence an assessment weighed: its value (a claim's, its standing), how it bears, and how strongly.",
       "rdfs:isDefinedBy": {
         "@id": "https://w3id.org/clew"
       },

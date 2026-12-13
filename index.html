@@ -5,12 +5,12 @@
 </head><body>
 <h1>clew: provenance for agentic workflows</h1>
 <p>The vocabulary of arakni&#x27;s records: what a workflow is, how each step ran, where each value came from and how it was checked, and how people judged what departed from the standards. It extends W3C PROV-O and ProvONE; every term says its family first, then its role.</p>
-<p>Namespace: <code>https://w3id.org/clew#</code>. Version 0.10.1. Also as <a href="clew.ttl">Turtle</a> and <a href="clew.jsonld">JSON-LD</a>; records use <a href="context.jsonld">this context</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Namespace: <code>https://w3id.org/clew#</code>. Version 0.10.2. Also as <a href="clew.ttl">Turtle</a> and <a href="clew.jsonld">JSON-LD</a>; records use <a href="context.jsonld">this context</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <h2>Classes</h2><dl>
 <dt id="Session"><a href="#Session"><code>clew:Session</code></a> <span class="kind">class, a kind of prov:Bundle</span></dt><dd>A conversation with arakni, as one record: its workflow, every run of it, what was said, and what was decided.</dd>
 <dt id="Step"><a href="#Step"><code>clew:Step</code></a> <span class="kind">class, a kind of provone:Program</span></dt><dd>One step of a workflow, by its name in the plan: a call of an activity, a Task, a hypothesis, or an assessment.</dd>
 <dt id="Task"><a href="#Task"><code>clew:Task</code></a> <span class="kind">class, a kind of clew:Step</span></dt><dd>A step an agent carries out: a purpose, criteria for being done, the inputs and tools it may use, and the outputs it must give, each checked by arakni.</dd>
-<dt id="Assessment"><a href="#Assessment"><code>clew:Assessment</code></a> <span class="kind">class, a kind of clew:Step</span></dt><dd>A condition over step outputs that bears on a hypothesis: supporting it, refuting it, or leaving it undetermined.</dd>
+<dt id="Assessment"><a href="#Assessment"><code>clew:Assessment</code></a> <span class="kind">class, a kind of clew:Step</span></dt><dd>A condition over step outputs, values, and other claims&#x27; standings that bears on a hypothesis: supporting it, refuting it, or leaving it undetermined.</dd>
 <dt id="TaskActivity"><a href="#TaskActivity"><code>clew:TaskActivity</code></a> <span class="kind">class, a kind of prov:Plan</span></dt><dd>The plan every Task&#x27;s executions follow: an agent given a brief, its answer checked.</dd>
 <dt id="ToolSpec"><a href="#ToolSpec"><code>clew:ToolSpec</code></a> <span class="kind">class, a kind of prov:Plan</span></dt><dd>A tool as its server describes it.</dd>
 <dt id="ProposedTool"><a href="#ProposedTool"><code>clew:ProposedTool</code></a> <span class="kind">class, a kind of prov:Plan</span></dt><dd>A formula or code an agent proposed in an attempt, with what its method rests on.</dd>
@@ -163,7 +163,7 @@
 <dt id="assessmentBearing"><a href="#assessmentBearing"><code>clew:assessmentBearing</code></a> <span class="kind">value</span></dt><dd>How an assessment bears on its hypothesis: supports, refutes, or undetermined.</dd>
 <dt id="assessmentCondition"><a href="#assessmentCondition"><code>clew:assessmentCondition</code></a> <span class="kind">value</span></dt><dd>An assessment&#x27;s condition, as evaluated.</dd>
 <dt id="assessmentEvaluates"><a href="#assessmentEvaluates"><code>clew:assessmentEvaluates</code></a> <span class="kind">relation</span></dt><dd>The hypothesis an assessment evaluates.</dd>
-<dt id="assessmentEvidenceLinks"><a href="#assessmentEvidenceLinks"><code>clew:assessmentEvidenceLinks</code></a> <span class="kind">JSON</span></dt><dd>Each piece of evidence an assessment weighed: how it bears, and how strongly.</dd>
+<dt id="assessmentEvidenceLinks"><a href="#assessmentEvidenceLinks"><code>clew:assessmentEvidenceLinks</code></a> <span class="kind">JSON</span></dt><dd>Each piece of evidence an assessment weighed: its value (a claim&#x27;s, its standing), how it bears, and how strongly.</dd>
 <dt id="assessmentMargin"><a href="#assessmentMargin"><code>clew:assessmentMargin</code></a> <span class="kind">value</span></dt><dd>By how much an assessment&#x27;s condition held, or failed.</dd>
 <dt id="assessmentMethod"><a href="#assessmentMethod"><code>clew:assessmentMethod</code></a> <span class="kind">value</span></dt><dd>How a condition bears on its hypothesis: true_iff (necessary and sufficient), true_if (sufficient), true_only_if (necessary), or false_if (sufficient against).</dd>
 </dl>
