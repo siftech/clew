@@ -252,8 +252,9 @@
     "assessmentCondition": "clew:assessmentCondition",
     "assessmentMethod": "clew:assessmentMethod",
     "assessmentMargin": "clew:assessmentMargin",
-    "assessmentEvidenceLinks": {
-      "@id": "clew:assessmentEvidenceLinks",
+    "assessmentStrength": "clew:assessmentStrength",
+    "assessmentConditionLinks": {
+      "@id": "clew:assessmentConditionLinks",
       "@type": "@json"
     },
     "appraisalOf": {

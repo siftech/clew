@@ -5,12 +5,12 @@
 </head><body>
 <h1>clew: provenance for agentic workflows</h1>
 <p>The vocabulary of arakni&#x27;s records: what a workflow is, how each step ran, where each value came from and how it was checked, and how people judged what departed from the standards. It extends W3C PROV-O and ProvONE; every term says its family first, then its role.</p>
-<p>Namespace: <code>https://w3id.org/clew#</code>. Version 0.10.2. Also as <a href="clew.ttl">Turtle</a> and <a href="clew.jsonld">JSON-LD</a>; records use <a href="context.jsonld">this context</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Namespace: <code>https://w3id.org/clew#</code>. Version 0.11.0. Also as <a href="clew.ttl">Turtle</a> and <a href="clew.jsonld">JSON-LD</a>; records use <a href="context.jsonld">this context</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <h2>Classes</h2><dl>
 <dt id="Session"><a href="#Session"><code>clew:Session</code></a> <span class="kind">class, a kind of prov:Bundle</span></dt><dd>A conversation with arakni, as one record: its workflow, every run of it, what was said, and what was decided.</dd>
 <dt id="Step"><a href="#Step"><code>clew:Step</code></a> <span class="kind">class, a kind of provone:Program</span></dt><dd>One step of a workflow, by its name in the plan: a call of an activity, a Task, a hypothesis, or an assessment.</dd>
 <dt id="Task"><a href="#Task"><code>clew:Task</code></a> <span class="kind">class, a kind of clew:Step</span></dt><dd>A step an agent carries out: a purpose, criteria for being done, the inputs and tools it may use, and the outputs it must give, each checked by arakni.</dd>
-<dt id="Assessment"><a href="#Assessment"><code>clew:Assessment</code></a> <span class="kind">class, a kind of clew:Step</span></dt><dd>A condition over step outputs, values, and other claims&#x27; standings that bears on a hypothesis: supporting it, refuting it, or leaving it undetermined.</dd>
+<dt id="Assessment"><a href="#Assessment"><code>clew:Assessment</code></a> <span class="kind">class, a kind of clew:Step</span></dt><dd>One argument for or against a hypothesis: a condition over step outputs, values, and other claims&#x27; standings, which decides it (supporting or refuting it), makes it more or less likely, or leaves it undetermined.</dd>
 <dt id="TaskActivity"><a href="#TaskActivity"><code>clew:TaskActivity</code></a> <span class="kind">class, a kind of prov:Plan</span></dt><dd>The plan every Task&#x27;s executions follow: an agent given a brief, its answer checked.</dd>
 <dt id="ToolSpec"><a href="#ToolSpec"><code>clew:ToolSpec</code></a> <span class="kind">class, a kind of prov:Plan</span></dt><dd>A tool as its server describes it.</dd>
 <dt id="ProposedTool"><a href="#ProposedTool"><code>clew:ProposedTool</code></a> <span class="kind">class, a kind of prov:Plan</span></dt><dd>A formula or code an agent proposed in an attempt, with what its method rests on.</dd>
@@ -20,7 +20,7 @@
 <dt id="ArchitectTurn"><a href="#ArchitectTurn"><code>clew:ArchitectTurn</code></a> <span class="kind">class, a kind of prov:Activity</span></dt><dd>One turn of the architect, the agent that writes and revises a workflow: what it was asked, and what it answered.</dd>
 <dt id="Value"><a href="#Value"><code>clew:Value</code></a> <span class="kind">class, a kind of prov:Entity</span></dt><dd>A value a step produced, or an agent read or computed: a quantity, a text, or a collection.</dd>
 <dt id="Quantity"><a href="#Quantity"><code>clew:Quantity</code></a> <span class="kind">class, a kind of clew:Value</span></dt><dd>A value that is a number, with its unit.</dd>
-<dt id="Statement"><a href="#Statement"><code>clew:Statement</code></a> <span class="kind">class, a kind of prov:Entity</span></dt><dd>A proposition: quoting its source, or adopted with no evidence linked; given, or put to the test when an assessment evaluates it.</dd>
+<dt id="Statement"><a href="#Statement"><code>clew:Statement</code></a> <span class="kind">class, a kind of prov:Entity</span></dt><dd>A proposition: quoting its source, or adopted with no source linked; given, or put to the test when an assessment evaluates it.</dd>
 <dt id="Resource"><a href="#Resource"><code>clew:Resource</code></a> <span class="kind">class, a kind of prov:Entity</span></dt><dd>A collection or document a workspace provides, with its fields.</dd>
 <dt id="Upload"><a href="#Upload"><code>clew:Upload</code></a> <span class="kind">class, a kind of prov:Entity</span></dt><dd>A file someone uploaded to a session.</dd>
 <dt id="Constant"><a href="#Constant"><code>clew:Constant</code></a> <span class="kind">class, a kind of prov:Entity</span></dt><dd>A value an architect wrote into a plan as it is (a city, a state&#x27;s code), neither quoted nor computed.</dd>
@@ -134,7 +134,7 @@
 <dt id="valueLineageKind"><a href="#valueLineageKind"><code>clew:valueLineageKind</code></a> <span class="kind">value</span></dt><dd>Where a value came from: extraction (read from a source), derivation (computed), inference, or assumption.</dd>
 <dt id="valueOutputOf"><a href="#valueOutputOf"><code>clew:valueOutputOf</code></a> <span class="kind">value</span></dt><dd>The step output a value is.</dd>
 <dt id="valuePreview"><a href="#valuePreview"><code>clew:valuePreview</code></a> <span class="kind">value</span></dt><dd>A text value&#x27;s first words.</dd>
-<dt id="valueRationale"><a href="#valueRationale"><code>clew:valueRationale</code></a> <span class="kind">value</span></dt><dd>Why a value or a statement adopted with no evidence linked is reasonable, as the one who adopted it said: a reason, never a standing.</dd>
+<dt id="valueRationale"><a href="#valueRationale"><code>clew:valueRationale</code></a> <span class="kind">value</span></dt><dd>Why a value or a statement adopted with no source linked is reasonable, as the one who adopted it said: a reason, never a standing.</dd>
 <dt id="valueSummary"><a href="#valueSummary"><code>clew:valueSummary</code></a> <span class="kind">value</span></dt><dd>A value, in brief: a quantity with its unit, or a text&#x27;s size.</dd>
 </dl>
 <h2>Quantities</h2><dl>
@@ -160,12 +160,13 @@
 <dt id="uploadFileName"><a href="#uploadFileName"><code>clew:uploadFileName</code></a> <span class="kind">value</span></dt><dd>An uploaded file&#x27;s name.</dd>
 </dl>
 <h2>Assessments</h2><dl>
-<dt id="assessmentBearing"><a href="#assessmentBearing"><code>clew:assessmentBearing</code></a> <span class="kind">value</span></dt><dd>How an assessment bears on its hypothesis: supports, refutes, or undetermined.</dd>
+<dt id="assessmentBearing"><a href="#assessmentBearing"><code>clew:assessmentBearing</code></a> <span class="kind">value</span></dt><dd>How an assessment bears on its hypothesis: supports, refutes, indicates, contraindicates, no bearing, or undetermined.</dd>
 <dt id="assessmentCondition"><a href="#assessmentCondition"><code>clew:assessmentCondition</code></a> <span class="kind">value</span></dt><dd>An assessment&#x27;s condition, as evaluated.</dd>
+<dt id="assessmentConditionLinks"><a href="#assessmentConditionLinks"><code>clew:assessmentConditionLinks</code></a> <span class="kind">JSON</span></dt><dd>Each term of an assessment&#x27;s condition: its value (a claim&#x27;s, its standing), how it bore (supports, refutes, indicates, contraindicates, or neutral), and how strongly (decisive, leaning, strong, moderate, weak, unstated, or none).</dd>
 <dt id="assessmentEvaluates"><a href="#assessmentEvaluates"><code>clew:assessmentEvaluates</code></a> <span class="kind">relation</span></dt><dd>The hypothesis an assessment evaluates.</dd>
-<dt id="assessmentEvidenceLinks"><a href="#assessmentEvidenceLinks"><code>clew:assessmentEvidenceLinks</code></a> <span class="kind">JSON</span></dt><dd>Each piece of evidence an assessment weighed: its value (a claim&#x27;s, its standing), how it bears, and how strongly.</dd>
 <dt id="assessmentMargin"><a href="#assessmentMargin"><code>clew:assessmentMargin</code></a> <span class="kind">value</span></dt><dd>By how much an assessment&#x27;s condition held, or failed.</dd>
-<dt id="assessmentMethod"><a href="#assessmentMethod"><code>clew:assessmentMethod</code></a> <span class="kind">value</span></dt><dd>How a condition bears on its hypothesis: true_iff (necessary and sufficient), true_if (sufficient), true_only_if (necessary), or false_if (sufficient against).</dd>
+<dt id="assessmentMethod"><a href="#assessmentMethod"><code>clew:assessmentMethod</code></a> <span class="kind">value</span></dt><dd>The argument an assessment adds to its hypothesis, written as add_&lt;method&gt;: determination (its condition decides it either way), sufficiency (supports it when its condition holds), necessity (refutes it when its condition fails), rebuttal (refutes it when its condition holds), evidence or counterevidence (makes it more or less likely when its condition holds).</dd>
+<dt id="assessmentStrength"><a href="#assessmentStrength"><code>clew:assessmentStrength</code></a> <span class="kind">value</span></dt><dd>Evidence&#x27;s strength, as stated: weak, moderate, strong, or unstated (read as moderate).</dd>
 </dl>
 <h2>Appraisals</h2><dl>
 <dt id="appraisalBasis"><a href="#appraisalBasis"><code>clew:appraisalBasis</code></a> <span class="kind">value</span></dt><dd>What an appraisal rests on, such as cross-checking.</dd>
