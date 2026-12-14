@@ -39,7 +39,7 @@ clew:Task
 clew:Assessment
     a owl:Class ;
     rdfs:label "Assessment" ;
-    rdfs:comment "A condition that bears on a hypothesis, one of the `add_` lines on it: over step outputs, values, and other statements' standings, it decides the hypothesis (supporting or refuting it), makes it more or less likely, or leaves it undetermined." ;
+    rdfs:comment "A condition that bears on a hypothesis, one of the `add_` verbs of its argumentation: over step outputs, values, and other statements' standings, it decides the hypothesis (supporting or refuting it), makes it more or less likely, or leaves it undetermined." ;
     rdfs:subClassOf clew:Step ;
     rdfs:isDefinedBy <https://w3id.org/clew> .
 
@@ -304,6 +304,13 @@ clew:assessmentEvaluates
     rdfs:comment "The hypothesis an assessment evaluates." ;
     rdfs:isDefinedBy <https://w3id.org/clew> .
 
+clew:assessmentJustification
+    a owl:DatatypeProperty ;
+    rdfs:label "assessmentJustification" ;
+    rdfs:comment "Why an assessment's condition bears on its hypothesis: the words of a source that state the rule, with the source, or a reason (Toulmin's warrant and its backing)." ;
+    rdfs:isDefinedBy <https://w3id.org/clew> ;
+    rdfs:range rdf:JSON .
+
 clew:assessmentMargin
     a owl:DatatypeProperty ;
     rdfs:label "assessmentMargin" ;
@@ -321,13 +328,6 @@ clew:assessmentStrength
     rdfs:label "assessmentStrength" ;
     rdfs:comment "Evidence's strength, as stated: weak, moderate, strong, or unstated (read as moderate)." ;
     rdfs:isDefinedBy <https://w3id.org/clew> .
-
-clew:assessmentWarrant
-    a owl:DatatypeProperty ;
-    rdfs:label "assessmentWarrant" ;
-    rdfs:comment "Why an assessment's condition bears on its hypothesis, as justified: the words of a source that state the rule, with the source, or a reason (Toulmin's warrant and its backing)." ;
-    rdfs:isDefinedBy <https://w3id.org/clew> ;
-    rdfs:range rdf:JSON .
 
 clew:callName
     a owl:DatatypeProperty ;
