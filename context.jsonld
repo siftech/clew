@@ -99,6 +99,8 @@
       "@id": "clew:goalServes",
       "@type": "@id"
     },
+    "inspectionStep": "clew:inspectionStep",
+    "inspectionInputs": "clew:inspectionInputs",
     "goalSought": "clew:goalSought",
     "goalUnit": "clew:goalUnit",
     "goalNeededBy": "clew:goalNeededBy",

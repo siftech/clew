@@ -15,7 +15,7 @@
       "@type": "owl:Ontology",
       "dcterms:title": "clew: provenance for agentic workflows",
       "dcterms:description": "The vocabulary of arakni's records: what a workflow is, how each step ran, where each value came from and how it was checked, and how people judged what departed from the standards. It extends W3C PROV-O and ProvONE; every term says its family first, then its role.",
-      "owl:versionInfo": "0.12.0",
+      "owl:versionInfo": "0.13.0",
       "dcterms:creator": "SIFT",
       "dcterms:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
@@ -71,6 +71,20 @@
       "rdfs:subClassOf": [
         {
           "@id": "clew:Step"
+        }
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:Inspection",
+      "@type": "owl:Class",
+      "rdfs:label": "Inspection",
+      "rdfs:comment": "A lookup the architect ran while it planned, to see its result before planning around it: part of its turn, following its tool's plan, with its inputs, and what it saw as the value it generated. Only an architect allowed to look things up while it plans makes one; offline, the default, it makes none.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Activity"
         }
       ],
       "rdfs:isDefinedBy": {
@@ -926,6 +940,24 @@
       "@type": "owl:DatatypeProperty",
       "rdfs:label": "impasseRecognizedBy",
       "rdfs:comment": "Who recognized an impasse.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:inspectionInputs",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "inspectionInputs",
+      "rdfs:comment": "An inspection's inputs to its tool, as JSON text.",
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/clew"
+      }
+    },
+    {
+      "@id": "clew:inspectionStep",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "inspectionStep",
+      "rdfs:comment": "The step of the plan an inspection looked up.",
       "rdfs:isDefinedBy": {
         "@id": "https://w3id.org/clew"
       }

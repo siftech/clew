@@ -11,7 +11,7 @@
     a owl:Ontology ;
     dcterms:title "clew: provenance for agentic workflows" ;
     dcterms:description "The vocabulary of arakni's records: what a workflow is, how each step ran, where each value came from and how it was checked, and how people judged what departed from the standards. It extends W3C PROV-O and ProvONE; every term says its family first, then its role." ;
-    owl:versionInfo "0.12.0" ;
+    owl:versionInfo "0.13.0" ;
     dcterms:creator "SIFT" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
 
@@ -41,6 +41,13 @@ clew:Assessment
     rdfs:label "Assessment" ;
     rdfs:comment "A condition that bears on a hypothesis, one of the `add_` verbs of its argumentation: over step outputs, values, and other statements' standings, it decides the hypothesis (supporting or refuting it), makes it more or less likely, or leaves it undetermined." ;
     rdfs:subClassOf clew:Step ;
+    rdfs:isDefinedBy <https://w3id.org/clew> .
+
+clew:Inspection
+    a owl:Class ;
+    rdfs:label "Inspection" ;
+    rdfs:comment "A lookup the architect ran while it planned, to see its result before planning around it: part of its turn, following its tool's plan, with its inputs, and what it saw as the value it generated. Only an architect allowed to look things up while it plans makes one; offline, the default, it makes none." ;
+    rdfs:subClassOf prov:Activity ;
     rdfs:isDefinedBy <https://w3id.org/clew> .
 
 clew:InformationGoal
@@ -544,6 +551,18 @@ clew:impasseRecognizedBy
     a owl:DatatypeProperty ;
     rdfs:label "impasseRecognizedBy" ;
     rdfs:comment "Who recognized an impasse." ;
+    rdfs:isDefinedBy <https://w3id.org/clew> .
+
+clew:inspectionInputs
+    a owl:DatatypeProperty ;
+    rdfs:label "inspectionInputs" ;
+    rdfs:comment "An inspection's inputs to its tool, as JSON text." ;
+    rdfs:isDefinedBy <https://w3id.org/clew> .
+
+clew:inspectionStep
+    a owl:DatatypeProperty ;
+    rdfs:label "inspectionStep" ;
+    rdfs:comment "The step of the plan an inspection looked up." ;
     rdfs:isDefinedBy <https://w3id.org/clew> .
 
 clew:partOf
