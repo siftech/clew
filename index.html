@@ -5,12 +5,14 @@
 </head><body>
 <h1>clew: provenance for agentic workflows</h1>
 <p>The vocabulary of arakni&#x27;s records: what a workflow is, how each step ran, where each value came from and how it was checked, and how people judged what departed from the standards. It extends W3C PROV-O and ProvONE; every term says its family first, then its role.</p>
-<p>Namespace: <code>https://w3id.org/clew#</code>. Version 0.11.0. Also as <a href="clew.ttl">Turtle</a> and <a href="clew.jsonld">JSON-LD</a>; records use <a href="context.jsonld">this context</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Namespace: <code>https://w3id.org/clew#</code>. Version 0.12.0. Also as <a href="clew.ttl">Turtle</a> and <a href="clew.jsonld">JSON-LD</a>; records use <a href="context.jsonld">this context</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <h2>Classes</h2><dl>
 <dt id="Session"><a href="#Session"><code>clew:Session</code></a> <span class="kind">class, a kind of prov:Bundle</span></dt><dd>A conversation with arakni, as one record: its workflow, every run of it, what was said, and what was decided.</dd>
 <dt id="Step"><a href="#Step"><code>clew:Step</code></a> <span class="kind">class, a kind of provone:Program</span></dt><dd>One step of a workflow, by its name in the plan: a call of an activity, a Task, a hypothesis, or an assessment.</dd>
 <dt id="Task"><a href="#Task"><code>clew:Task</code></a> <span class="kind">class, a kind of clew:Step</span></dt><dd>A step an agent carries out: a purpose, criteria for being done, the inputs and tools it may use, and the outputs it must give, each checked by arakni.</dd>
 <dt id="Assessment"><a href="#Assessment"><code>clew:Assessment</code></a> <span class="kind">class, a kind of clew:Step</span></dt><dd>A condition that bears on a hypothesis, one of the `add_` verbs of its argumentation: over step outputs, values, and other statements&#x27; standings, it decides the hypothesis (supporting or refuting it), makes it more or less likely, or leaves it undetermined.</dd>
+<dt id="InformationGoal"><a href="#InformationGoal"><code>clew:InformationGoal</code></a> <span class="kind">class, a kind of clew:Step</span></dt><dd>Something to find out, written as the object it will be with `sought=` in place of its value: a value, a formula, or a statement. It plays the role of an information requirement in intelligence doctrine (JP 2-0): its justification says why it&#x27;s wanted, often the statement it serves; goalNeededBy is the latest time its information is of value; its solutions are what answer it; and a formula&#x27;s sought terms are the narrower requirements it breaks into. Its status is open, answered, or lapsed.</dd>
+<dt id="Solution"><a href="#Solution"><code>clew:Solution</code></a> <span class="kind">class, a kind of clew:Step</span></dt><dd>A solution added to an information goal: an object of its own, justified by its own source. Whatever reads the goal reads it through its solutions.</dd>
 <dt id="TaskActivity"><a href="#TaskActivity"><code>clew:TaskActivity</code></a> <span class="kind">class, a kind of prov:Plan</span></dt><dd>The plan every Task&#x27;s executions follow: an agent given a brief, its answer checked.</dd>
 <dt id="ToolSpec"><a href="#ToolSpec"><code>clew:ToolSpec</code></a> <span class="kind">class, a kind of prov:Plan</span></dt><dd>A tool as its server describes it.</dd>
 <dt id="ProposedTool"><a href="#ProposedTool"><code>clew:ProposedTool</code></a> <span class="kind">class, a kind of prov:Plan</span></dt><dd>A formula or code an agent proposed in an attempt, with what its method rests on.</dd>
@@ -77,7 +79,7 @@
 <dt id="stepRevisionId"><a href="#stepRevisionId"><code>clew:stepRevisionId</code></a> <span class="kind">value</span></dt><dd>A step revision&#x27;s identifier.</dd>
 <dt id="stepSideEffects"><a href="#stepSideEffects"><code>clew:stepSideEffects</code></a> <span class="kind">value</span></dt><dd>Whether a step sends or writes anything.</dd>
 <dt id="stepSourceText"><a href="#stepSourceText"><code>clew:stepSourceText</code></a> <span class="kind">value</span></dt><dd>A step&#x27;s line, or lines, of its workflow.</dd>
-<dt id="stepStatus"><a href="#stepStatus"><code>clew:stepStatus</code></a> <span class="kind">value</span></dt><dd>A step&#x27;s status: planned, done, failed, assessed, and so on.</dd>
+<dt id="stepStatus"><a href="#stepStatus"><code>clew:stepStatus</code></a> <span class="kind">value</span></dt><dd>A step&#x27;s status: planned, done, failed, assessed, and so on; an information goal&#x27;s open (no solution yet), answered, or lapsed (none by the date it was needed by).</dd>
 <dt id="stepStatusDetail"><a href="#stepStatusDetail"><code>clew:stepStatusDetail</code></a> <span class="kind">value</span></dt><dd>A step&#x27;s status, in words.</dd>
 </dl>
 <h2>Plans</h2><dl>
@@ -198,9 +200,15 @@
 <dt id="draftStopped"><a href="#draftStopped"><code>clew:draftStopped</code></a> <span class="kind">value</span></dt><dd>Where a serious error stopped a draft, and why.</dd>
 <dt id="executedAs"><a href="#executedAs"><code>clew:executedAs</code></a> <span class="kind">relation</span></dt><dd>An execution of a step.</dd>
 <dt id="globalId"><a href="#globalId"><code>clew:globalId</code></a> <span class="kind">value</span></dt><dd>An entity&#x27;s lasting identifier, the same in every session.</dd>
+<dt id="goalNeededBy"><a href="#goalNeededBy"><code>clew:goalNeededBy</code></a> <span class="kind">value</span></dt><dd>The date after which a solution to an information goal is no longer of use, as written: a date, or one counted from the day it was asked for. Given only when a deadline or decision point is known or stated.</dd>
+<dt id="goalServes"><a href="#goalServes"><code>clew:goalServes</code></a> <span class="kind">relation</span></dt><dd>The statement an information goal serves: one its justification cites.</dd>
+<dt id="goalSought"><a href="#goalSought"><code>clew:goalSought</code></a> <span class="kind">value</span></dt><dd>What an information goal seeks, in words.</dd>
+<dt id="goalUnit"><a href="#goalUnit"><code>clew:goalUnit</code></a> <span class="kind">value</span></dt><dd>A sought value&#x27;s unit or type, as written: a unit, Date, str, int, or float.</dd>
 <dt id="partOf"><a href="#partOf"><code>clew:partOf</code></a> <span class="kind">relation</span></dt><dd>What something is part of: a tool call, its attempt; a step, the step it&#x27;s grouped in.</dd>
 <dt id="proposedIn"><a href="#proposedIn"><code>clew:proposedIn</code></a> <span class="kind">relation</span></dt><dd>Where something was proposed: an architect&#x27;s turn, or an attempt.</dd>
 <dt id="quotedWords"><a href="#quotedWords"><code>clew:quotedWords</code></a> <span class="kind">value</span></dt><dd>The words of the user&#x27;s request that a plan&#x27;s literal quotes, with the words around them: &quot;dated on or after 2026-09-01&quot;, say.</dd>
+<dt id="solutionAdds"><a href="#solutionAdds"><code>clew:solutionAdds</code></a> <span class="kind">relation</span></dt><dd>The object a solution adds to its goal.</dd>
+<dt id="solutionOf"><a href="#solutionOf"><code>clew:solutionOf</code></a> <span class="kind">relation</span></dt><dd>The information goal a solution is added to.</dd>
 <dt id="statementEndorsedBy"><a href="#statementEndorsedBy"><code>clew:statementEndorsedBy</code></a> <span class="kind">relation</span></dt><dd>Someone who endorses a statement under test.</dd>
 <dt id="statementFormalizes"><a href="#statementFormalizes"><code>clew:statementFormalizes</code></a> <span class="kind">relation</span></dt><dd>The utterance a statement under test formalizes.</dd>
 <dt id="statementGiven"><a href="#statementGiven"><code>clew:statementGiven</code></a> <span class="kind">relation</span></dt><dd>A value or statement a hypothesis is given: each assumed upstream of its assessments, by the plan&#x27;s dependencies. Computed by arakni from the plan.</dd>

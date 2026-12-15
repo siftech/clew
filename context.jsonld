@@ -87,6 +87,21 @@
       "@id": "clew:proposedIn",
       "@type": "@id"
     },
+    "solutionOf": {
+      "@id": "clew:solutionOf",
+      "@type": "@id"
+    },
+    "solutionAdds": {
+      "@id": "clew:solutionAdds",
+      "@type": "@id"
+    },
+    "goalServes": {
+      "@id": "clew:goalServes",
+      "@type": "@id"
+    },
+    "goalSought": "clew:goalSought",
+    "goalUnit": "clew:goalUnit",
+    "goalNeededBy": "clew:goalNeededBy",
     "turnNumber": "clew:turnNumber",
     "quotedWords": "clew:quotedWords",
     "quantityNameDeviationNote": "clew:quantityNameDeviationNote",

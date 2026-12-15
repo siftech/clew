@@ -11,7 +11,7 @@
     a owl:Ontology ;
     dcterms:title "clew: provenance for agentic workflows" ;
     dcterms:description "The vocabulary of arakni's records: what a workflow is, how each step ran, where each value came from and how it was checked, and how people judged what departed from the standards. It extends W3C PROV-O and ProvONE; every term says its family first, then its role." ;
-    owl:versionInfo "0.11.0" ;
+    owl:versionInfo "0.12.0" ;
     dcterms:creator "SIFT" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
 
@@ -40,6 +40,20 @@ clew:Assessment
     a owl:Class ;
     rdfs:label "Assessment" ;
     rdfs:comment "A condition that bears on a hypothesis, one of the `add_` verbs of its argumentation: over step outputs, values, and other statements' standings, it decides the hypothesis (supporting or refuting it), makes it more or less likely, or leaves it undetermined." ;
+    rdfs:subClassOf clew:Step ;
+    rdfs:isDefinedBy <https://w3id.org/clew> .
+
+clew:InformationGoal
+    a owl:Class ;
+    rdfs:label "InformationGoal" ;
+    rdfs:comment "Something to find out, written as the object it will be with `sought=` in place of its value: a value, a formula, or a statement. It plays the role of an information requirement in intelligence doctrine (JP 2-0): its justification says why it's wanted, often the statement it serves; goalNeededBy is the latest time its information is of value; its solutions are what answer it; and a formula's sought terms are the narrower requirements it breaks into. Its status is open, answered, or lapsed." ;
+    rdfs:subClassOf clew:Step ;
+    rdfs:isDefinedBy <https://w3id.org/clew> .
+
+clew:Solution
+    a owl:Class ;
+    rdfs:label "Solution" ;
+    rdfs:comment "A solution added to an information goal: an object of its own, justified by its own source. Whatever reads the goal reads it through its solutions." ;
     rdfs:subClassOf clew:Step ;
     rdfs:isDefinedBy <https://w3id.org/clew> .
 
@@ -496,6 +510,30 @@ clew:globalId
     rdfs:comment "An entity's lasting identifier, the same in every session." ;
     rdfs:isDefinedBy <https://w3id.org/clew> .
 
+clew:goalNeededBy
+    a owl:DatatypeProperty ;
+    rdfs:label "goalNeededBy" ;
+    rdfs:comment "The date after which a solution to an information goal is no longer of use, as written: a date, or one counted from the day it was asked for. Given only when a deadline or decision point is known or stated." ;
+    rdfs:isDefinedBy <https://w3id.org/clew> .
+
+clew:goalServes
+    a owl:ObjectProperty ;
+    rdfs:label "goalServes" ;
+    rdfs:comment "The statement an information goal serves: one its justification cites." ;
+    rdfs:isDefinedBy <https://w3id.org/clew> .
+
+clew:goalSought
+    a owl:DatatypeProperty ;
+    rdfs:label "goalSought" ;
+    rdfs:comment "What an information goal seeks, in words." ;
+    rdfs:isDefinedBy <https://w3id.org/clew> .
+
+clew:goalUnit
+    a owl:DatatypeProperty ;
+    rdfs:label "goalUnit" ;
+    rdfs:comment "A sought value's unit or type, as written: a unit, Date, str, int, or float." ;
+    rdfs:isDefinedBy <https://w3id.org/clew> .
+
 clew:impasseNeeds
     a owl:DatatypeProperty ;
     rdfs:label "impasseNeeds" ;
@@ -682,6 +720,18 @@ clew:sessionWorkflowSource
     rdfs:comment "A session's workflow, as Python, each step annotated with its status." ;
     rdfs:isDefinedBy <https://w3id.org/clew> .
 
+clew:solutionAdds
+    a owl:ObjectProperty ;
+    rdfs:label "solutionAdds" ;
+    rdfs:comment "The object a solution adds to its goal." ;
+    rdfs:isDefinedBy <https://w3id.org/clew> .
+
+clew:solutionOf
+    a owl:ObjectProperty ;
+    rdfs:label "solutionOf" ;
+    rdfs:comment "The information goal a solution is added to." ;
+    rdfs:isDefinedBy <https://w3id.org/clew> .
+
 clew:statementEndorsedBy
     a owl:ObjectProperty ;
     rdfs:label "statementEndorsedBy" ;
@@ -795,7 +845,7 @@ clew:stepSourceText
 clew:stepStatus
     a owl:DatatypeProperty ;
     rdfs:label "stepStatus" ;
-    rdfs:comment "A step's status: planned, done, failed, assessed, and so on." ;
+    rdfs:comment "A step's status: planned, done, failed, assessed, and so on; an information goal's open (no solution yet), answered, or lapsed (none by the date it was needed by)." ;
     rdfs:isDefinedBy <https://w3id.org/clew> .
 
 clew:stepStatusDetail
