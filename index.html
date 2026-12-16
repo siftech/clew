@@ -5,7 +5,7 @@
 </head><body>
 <h1>clew: provenance for agentic workflows</h1>
 <p>The vocabulary of arakni&#x27;s records: what a workflow is, how each step ran, where each value came from and how it was checked, and how people judged what departed from the standards. It extends W3C PROV-O and ProvONE; every term says its family first, then its role.</p>
-<p>Namespace: <code>https://w3id.org/clew#</code>. Version 0.13.0. Also as <a href="clew.ttl">Turtle</a> and <a href="clew.jsonld">JSON-LD</a>; records use <a href="context.jsonld">this context</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Namespace: <code>https://w3id.org/clew#</code>. Version 0.14.0. Also as <a href="clew.ttl">Turtle</a> and <a href="clew.jsonld">JSON-LD</a>; records use <a href="context.jsonld">this context</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <h2>Classes</h2><dl>
 <dt id="Session"><a href="#Session"><code>clew:Session</code></a> <span class="kind">class, a kind of prov:Bundle</span></dt><dd>A conversation with arakni, as one record: its workflow, every run of it, what was said, and what was decided.</dd>
 <dt id="Step"><a href="#Step"><code>clew:Step</code></a> <span class="kind">class, a kind of provone:Program</span></dt><dd>One step of a workflow, by its name in the plan: a call of an activity, a Task, a hypothesis, or an assessment.</dd>
@@ -169,7 +169,7 @@
 <dt id="assessmentEvaluates"><a href="#assessmentEvaluates"><code>clew:assessmentEvaluates</code></a> <span class="kind">relation</span></dt><dd>The hypothesis an assessment evaluates.</dd>
 <dt id="assessmentJustification"><a href="#assessmentJustification"><code>clew:assessmentJustification</code></a> <span class="kind">JSON</span></dt><dd>Why an assessment&#x27;s condition bears on its hypothesis: the words of a source that state the rule, with the source, or a reason (Toulmin&#x27;s warrant and its backing).</dd>
 <dt id="assessmentMargin"><a href="#assessmentMargin"><code>clew:assessmentMargin</code></a> <span class="kind">value</span></dt><dd>By how much an assessment&#x27;s condition held, or failed.</dd>
-<dt id="assessmentMethod"><a href="#assessmentMethod"><code>clew:assessmentMethod</code></a> <span class="kind">value</span></dt><dd>How an assessment bears on its hypothesis, written as add_&lt;method&gt;: determination (its condition decides it either way), sufficiency (supports it when its condition holds), necessity (refutes it when its condition fails), rebuttal (refutes it when its condition holds), evidence or counterevidence (makes it more or less likely when its condition holds).</dd>
+<dt id="assessmentMethod"><a href="#assessmentMethod"><code>clew:assessmentMethod</code></a> <span class="kind">value</span></dt><dd>How an assessment bears on its hypothesis, written as add_&lt;method&gt;: iff (its condition decides it either way), sufficiency (supports it when its condition holds), necessity (refutes it when its condition fails), rebuttal (refutes it when its condition holds), evidence or counterevidence (makes it more or less likely when its condition holds).</dd>
 <dt id="assessmentStrength"><a href="#assessmentStrength"><code>clew:assessmentStrength</code></a> <span class="kind">value</span></dt><dd>Evidence&#x27;s strength, as stated: weak, moderate, strong, or unstated (read as moderate).</dd>
 </dl>
 <h2>Appraisals</h2><dl>

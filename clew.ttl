@@ -11,7 +11,7 @@
     a owl:Ontology ;
     dcterms:title "clew: provenance for agentic workflows" ;
     dcterms:description "The vocabulary of arakni's records: what a workflow is, how each step ran, where each value came from and how it was checked, and how people judged what departed from the standards. It extends W3C PROV-O and ProvONE; every term says its family first, then its role." ;
-    owl:versionInfo "0.13.0" ;
+    owl:versionInfo "0.14.0" ;
     dcterms:creator "SIFT" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
 
@@ -341,7 +341,7 @@ clew:assessmentMargin
 clew:assessmentMethod
     a owl:DatatypeProperty ;
     rdfs:label "assessmentMethod" ;
-    rdfs:comment "How an assessment bears on its hypothesis, written as add_<method>: determination (its condition decides it either way), sufficiency (supports it when its condition holds), necessity (refutes it when its condition fails), rebuttal (refutes it when its condition holds), evidence or counterevidence (makes it more or less likely when its condition holds)." ;
+    rdfs:comment "How an assessment bears on its hypothesis, written as add_<method>: iff (its condition decides it either way), sufficiency (supports it when its condition holds), necessity (refutes it when its condition fails), rebuttal (refutes it when its condition holds), evidence or counterevidence (makes it more or less likely when its condition holds)." ;
     rdfs:isDefinedBy <https://w3id.org/clew> .
 
 clew:assessmentStrength
